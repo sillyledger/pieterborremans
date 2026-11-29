@@ -11,7 +11,7 @@ export default async function Home() {
   const posts = (await getPosts()).slice(0, 5);
   return (
     <main className="min-h-screen">
-      <div className="max-w-[750px] mx-auto px-7 pt-9 pb-14">
+      <div className="max-w-[750px] mx-auto px-7 pt-9">
         {/* Nav */}
         <Header />
 
@@ -104,33 +104,11 @@ export default async function Home() {
               Building
             </a>
           </div>
-
-          {/* Newsletter signup */}
-          <div className="mt-14">
-            <div className="border border-[#2a2a2e] bg-[#1c1c1f] rounded-2xl p-10">
-              <div className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-gold mb-3">
-                The journal
-              </div>
-              <h2 className="font-heading font-bold text-[22px] sm:text-[26px] leading-[1.3] mb-3">
-                Get new posts before anyone else
-              </h2>
-              <p className="text-[14px] sm:text-[15px] text-ink/65 leading-relaxed max-w-[520px] mb-7">
-                No noise, no automation sequences. Just what I&apos;m writing, thinking about, and building, sent
-                when there&apos;s something worth sending.
-              </p>
-              <NewsletterForm variant="compact" />
-              <p className="font-mono text-[11px] text-ink/40 tracking-[0.04em] mt-4">
-                An email once in a while. Unsubscribe anytime.
-              </p>
-            </div>
-          </div>
-
-          <PhotoStrip />
         </section>
       </div>
 
       {/* Latest posts */}
-      <section className="max-w-[750px] mx-auto px-7 py-10">
+      <section className="max-w-[750px] mx-auto px-7 mt-14">
         <div className="flex items-center justify-between mb-6">
           <span className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-ink/40">
             Latest posts
@@ -166,6 +144,31 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+
+      {/* Newsletter, then the gallery last before the footer */}
+      <div className="max-w-[750px] mx-auto px-7 pb-10">
+        {/* Newsletter signup */}
+        <div className="mt-10">
+          <div className="border border-[#2a2a2e] bg-[#1c1c1f] rounded-2xl p-10">
+            <div className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-gold mb-3">
+              The journal
+            </div>
+            <h2 className="font-heading font-bold text-[22px] sm:text-[26px] leading-[1.3] mb-3">
+              Get new posts before anyone else
+            </h2>
+            <p className="text-[14px] sm:text-[15px] text-ink/65 leading-relaxed max-w-[520px] mb-7">
+              No noise, no automation sequences. Just what I&apos;m writing, thinking about, and building, sent
+              when there&apos;s something worth sending.
+            </p>
+            <NewsletterForm variant="compact" />
+            <p className="font-mono text-[11px] text-ink/40 tracking-[0.04em] mt-4">
+              An email once in a while. Unsubscribe anytime.
+            </p>
+          </div>
+        </div>
+
+        <PhotoStrip />
+      </div>
     </main>
   );
 }
