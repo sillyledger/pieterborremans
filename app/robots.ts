@@ -18,7 +18,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/goods/"],
+        // Search is a client-side overlay only; keep any ?q= / ?s= links (and
+        // the JSON index under /search-index.json) out of crawls.
+        disallow: ["/api/", "/goods/", "/search", "/*?s=", "/*?q="],
       },
       {
         userAgent: AI_CRAWLERS,

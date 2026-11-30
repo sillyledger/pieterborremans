@@ -115,7 +115,7 @@ export async function POST(request: NextRequest) {
     )
   );
 
-  const paths = new Set<string>(["/", "/blog", "/sitemap.xml"]);
+  const paths = new Set<string>(["/", "/blog", "/sitemap.xml", "/search-index.json"]);
 
   for (const slug of slugs) {
     paths.add(`/blog/${slug}`);

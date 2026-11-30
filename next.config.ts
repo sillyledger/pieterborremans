@@ -57,6 +57,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Client-side search data: fetchable, never indexed.
+        source: "/search-index.json",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         // Long browser cache; replace an image by adding it under a new filename.
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2678400, stale-while-revalidate=86400" }],

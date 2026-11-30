@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Open_Sans, Reddit_Mono, Fira_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
+import SearchModal from "@/components/SearchModal";
 import "./globals.css";
 
 // The Footer (rendered on every page) shows live category counts from
@@ -33,6 +34,10 @@ export const metadata: Metadata = {
   description:
     "Pieter Borremans is a writer, content creator, and founder based in Taichung, Taiwan and London, UK. He writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
   metadataBase: new URL("https://www.pieterborremans.com"),
+  // Self-referencing canonical on every page (pages that set their own
+  // override it). Resolved from the path only, so ?q= / ?s= search links
+  // and any other query string always point back to the clean URL.
+  alternates: { canonical: "./" },
 };
 
 // Canonical entity graph — same @id as ryokagroup.com/founder, indiehacker.blog/about,
@@ -117,6 +122,7 @@ export default function RootLayout({
         />
         {children}
         <Footer />
+        <SearchModal />
       </body>
     </html>
   );
