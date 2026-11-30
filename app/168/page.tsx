@@ -38,10 +38,9 @@ const webPageSchema = {
 // --- Static config — update these by hand as the numbers move. Not wired
 // to Supabase yet; that's a separate future task. ---
 
-const CURRENT_TOTAL = -305.75;
 const LIFETIME_TARGET = 168_000_000;
 const RUNWAY_TARGET = 5000;
-const LAST_UPDATED = "Nov 2, 2026";
+const LAST_UPDATED = "Nov 30, 2026";
 const CHALLENGE_START = new Date(2026, 7, 10); // Aug 10, 2026
 
 interface Milestone {
@@ -81,11 +80,19 @@ const income: LineItem[] = [
 ];
 
 const expenses: LineItem[] = [
-  { label: "Claude Subscription", amount: 120 },
+  { label: "Claude Subscription", amount: 140 },
+  { label: "Vercel Pro", amount: 20 },
   { label: "Domain names", amount: 188.21 },
   { label: "Spacemail", amount: 47.04 },
   { label: "Acquisitions", amount: 0 },
 ];
+
+// Headline figure: net of the lines above (income minus expenses), so it
+// can't drift from them. The homepage $168M card (app/page.tsx) shows this
+// same number; update it there too when the lines change.
+const CURRENT_TOTAL =
+  income.reduce((sum, item) => sum + item.amount, 0) -
+  expenses.reduce((sum, item) => sum + item.amount, 0);
 
 // --- Helpers ---
 
