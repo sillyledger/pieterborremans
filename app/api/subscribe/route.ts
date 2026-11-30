@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resend, NEWSLETTER_AUDIENCE_ID } from "@/lib/resend";
 import { createConfirmToken } from "@/lib/newsletter-token";
+import { SITE_URL } from "@/lib/site";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SITE_URL = "https://www.pieterborremans.com";
 
 function confirmEmailHtml(confirmUrl: string): string {
   return `<!doctype html>

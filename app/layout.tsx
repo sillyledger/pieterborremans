@@ -4,6 +4,7 @@ import { Open_Sans, Reddit_Mono, Fira_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import SearchModal from "@/components/SearchModal";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 // The Footer (rendered on every page) shows live category counts from
 // Supabase, so even otherwise-static pages regenerate at most once a day.
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   title: "Pieter Borremans | Content creator, blogger, and entrepreneur",
   description:
     "Pieter Borremans is a writer, content creator, and founder based in Taichung, Taiwan and London, UK. He writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
-  metadataBase: new URL("https://www.pieterborremans.com"),
+  metadataBase: new URL(SITE_URL),
   // Self-referencing canonical on every page (pages that set their own
   // override it). Resolved from the path only, so ?q= / ?s= search links
   // and any other query string always point back to the clean URL.
@@ -55,8 +56,8 @@ const personSchema = {
   jobTitle: "Writer, Content Creator, Founder",
   description:
     "Pieter Borremans is a writer, content creator, and founder with over two decades of experience in business, digital strategy, and content. Born in Asia and raised in Brussels, he writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
-  url: "https://www.pieterborremans.com",
-  image: "https://www.pieterborremans.com/images/pieter-borremans-writer.png",
+  url: SITE_URL,
+  image: `${SITE_URL}/images/pieter-borremans-writer.png`,
   birthPlace: {
     "@type": "Place",
     name: "Indonesia",

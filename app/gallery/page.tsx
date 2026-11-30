@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Header from "@/components/Header";
 import { photos } from "@/lib/photos";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Photo Gallery | Pieter Borremans",
@@ -9,7 +10,6 @@ export const metadata: Metadata = {
     "Unfiltered photos from Pieter Borremans — building, writing, and living between Taichung and London.",
 };
 
-const SITE_URL = "https://www.pieterborremans.com";
 
 function GalleryJsonLd() {
   const jsonLd = {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import { getPosts, type Post } from "@/lib/posts";
+import { SITE_URL } from "@/lib/site";
 import {
   activeSeries,
   getSeries,
@@ -13,7 +14,7 @@ import {
   type Series,
 } from "@/lib/series";
 
-const BASE_URL = "https://www.pieterborremans.com";
+const BASE_URL = SITE_URL;
 
 // Static, regenerated at most once a day (or on demand via /api/revalidate).
 export const revalidate = 86400;

@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
-
-const BASE_URL = "https://www.pieterborremans.com";
+import { SITE_URL } from "@/lib/site";
 
 const AI_CRAWLERS = [
   "GPTBot",
@@ -27,6 +26,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
     ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

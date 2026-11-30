@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
 import { getPosts, categories } from "@/lib/posts";
 import { activeSeries } from "@/lib/series";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = "https://www.pieterborremans.com";
+const BASE_URL = SITE_URL;
 
 // Static, regenerated at most once a day (or on demand via /api/revalidate).
 export const revalidate = 86400;

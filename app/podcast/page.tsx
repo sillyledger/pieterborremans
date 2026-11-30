@@ -17,20 +17,20 @@ const schema = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://www.pieterborremans.com/podcast#webpage",
-      "url": "https://www.pieterborremans.com/podcast",
+      "@id": "https://pieterborremans.com/podcast#webpage",
+      "url": "https://pieterborremans.com/podcast",
       "name": "Podcast | Pieter Borremans",
       "description": DESCRIPTION,
-      "about": { "@id": "https://www.pieterborremans.com/podcast#journal" },
+      "about": { "@id": "https://pieterborremans.com/podcast#journal" },
       "author": { "@id": PERSON_ID },
     },
     {
       "@type": "PodcastSeries",
-      "@id": "https://www.pieterborremans.com/podcast#journal",
+      "@id": "https://pieterborremans.com/podcast#journal",
       "name": "Pieter Borremans",
       "description":
         "A solo audio journal: short, unscripted check-ins on what I'm working on, what's frustrating me, and small wins.",
-      "url": "https://www.pieterborremans.com/podcast",
+      "url": "https://pieterborremans.com/podcast",
       "inLanguage": "en",
       "author": { "@id": PERSON_ID },
       "sameAs": [
