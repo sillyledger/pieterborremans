@@ -35,6 +35,9 @@ type Show = {
   // Set when the show has its own site with a canonical PodcastSeries entity.
   schemaId?: string;
   schemaUrl?: string;
+  // Extra JSON-LD fields for this show's PodcastSeries entity (override the
+  // defaults built from the visible copy).
+  schemaExtra?: Record<string, unknown>;
 };
 
 const SHOWS: Show[] = [
@@ -87,6 +90,13 @@ const SHOWS: Show[] = [
     // Echo Room has its own site; reference its canonical PodcastSeries entity.
     schemaId: "https://www.echoroom.xyz/#podcast",
     schemaUrl: "https://www.echoroom.xyz",
+    schemaExtra: {
+      "description":
+        "A B2 English podcast about ordinary life. One topic in every episode, five to ten minutes, spoken in clear English at a natural pace. For people building a life in a second language.",
+      "educationalLevel": "B2",
+      "publisher": { "@id": "https://pieterborremans.com/creator#study-brew-brand" },
+      "creator": { "@id": "https://ryokagroup.com/founder#pieter" },
+    },
   },
 ];
 
@@ -110,6 +120,10 @@ function levelColumns(level: string) {
 // one, same pattern as app/projects/page.tsx.
 const PERSON_ID = "https://ryokagroup.com/founder#pieter";
 
+// Study Brew, the brand the English-learning shows belong to. Declared once
+// in the graph below and referenced by @id.
+const STUDY_BREW_ID = "https://pieterborremans.com/creator#study-brew-brand";
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -122,6 +136,12 @@ const schema = {
       "about": { "@id": PERSON_ID },
       "author": { "@id": PERSON_ID },
     },
+    {
+      "@type": "Organization",
+      "@id": STUDY_BREW_ID,
+      "name": "Study Brew",
+      "url": "https://studybrew.co",
+    },
     ...SHOWS.map((show) => ({
       "@type": "PodcastSeries",
       "@id": show.schemaId ?? `https://pieterborremans.com/creator#${show.key}`,
@@ -133,6 +153,7 @@ const schema = {
       ...(show.spotify || show.apple
         ? { "sameAs": [show.spotify, show.apple].filter(Boolean) }
         : {}),
+      ...show.schemaExtra,
     })),
   ],
 };
