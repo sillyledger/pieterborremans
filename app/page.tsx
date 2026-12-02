@@ -20,10 +20,6 @@ export default async function Home() {
 
         {/* Hero */}
         <section>
-          <div className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-ink/35 mb-5">
-            Field notes on building
-          </div>
-
           {/* No separate tagline headline — this statement IS the h1, just styled as body text */}
           <h1 className="font-heading text-[26px] sm:text-[34px] font-normal leading-[1.4] tracking-[-0.005em]">
             I write, build, and chase one absurd goal in public:{" "}
