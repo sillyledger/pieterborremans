@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Header from "@/components/Header";
 
 const DESCRIPTION =
-  "Pieter Borremans' personal audio journal: short, unscripted solo check-ins on building, frustrations, and small wins.";
+  "Benchmark is Pieter Borremans' podcast: what he's building and what he's figuring out along the way.";
 
 export const metadata: Metadata = {
-  title: "Podcast | Pieter Borremans",
+  title: "Benchmark | Pieter Borremans' podcast",
   description: DESCRIPTION,
 };
 
 const PERSON_ID = "https://ryokagroup.com/founder#pieter";
+
+const PLATFORMS = [
+  { label: "Spotify", href: "https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47" },
+  { label: "Apple Podcasts", href: "https://podcasts.apple.com/tw/podcast/pieter-borremans/id1893263919?l=en-GB" },
+  { label: "Castbox", href: "https://www.castbox.fm/channel/id7168541?country=us" },
+];
 
 const schema = {
   "@context": "https://schema.org",
@@ -19,29 +24,31 @@ const schema = {
       "@type": "WebPage",
       "@id": "https://pieterborremans.com/podcast#webpage",
       "url": "https://pieterborremans.com/podcast",
-      "name": "Podcast | Pieter Borremans",
+      "name": "Benchmark | Pieter Borremans' podcast",
       "description": DESCRIPTION,
-      "about": { "@id": "https://pieterborremans.com/podcast#journal" },
+      "about": { "@id": "https://pieterborremans.com/podcast#benchmark" },
       "author": { "@id": PERSON_ID },
     },
     {
       "@type": "PodcastSeries",
-      "@id": "https://pieterborremans.com/podcast#journal",
-      "name": "Pieter Borremans",
+      "@id": "https://pieterborremans.com/podcast#benchmark",
+      "name": "Benchmark",
       "description":
-        "A solo audio journal: short, unscripted check-ins on what I'm working on, what's frustrating me, and small wins.",
+        "My podcast. I talk about what I'm building and what I'm figuring out along the way.",
       "url": "https://pieterborremans.com/podcast",
       "inLanguage": "en",
       "author": { "@id": PERSON_ID },
-      "sameAs": [
-        "https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47",
-        "https://podcasts.apple.com/tw/podcast/pieter-borremans/id1893263919?l=en-GB",
-        "https://music.amazon.com/podcasts/051af7fe-5f1a-4168-a97f-baa269a30408/pieter-borremans",
-        "https://www.youtube.com/@pieterborremans",
-      ],
+      "sameAs": PLATFORMS.map((p) => p.href),
     },
   ],
 };
+
+// Ruler under the title: small ticks every 15px, taller ticks every 75px,
+// one gold marker at ~7%.
+const RULER_TICKS = [
+  "repeating-linear-gradient(to right, #6f6f75 0 1px, transparent 1px 75px)",
+  "repeating-linear-gradient(to right, #2a2b32 0 1px, transparent 1px 15px)",
+].join(", ");
 
 export default function Podcast() {
   return (
@@ -54,92 +61,42 @@ export default function Podcast() {
         {/* Nav */}
         <Header active="Podcast" />
 
-        <div className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-ink/40 mb-3">
-          Podcast
-        </div>
-        <h1 className="font-heading text-[26px] sm:text-[34px] font-normal leading-[1.4] tracking-[-0.005em] max-w-[520px] mb-3">
-          One mic. No script.
+        <h1 className="font-heading font-extrabold text-[64px] sm:text-[96px] leading-none tracking-[-0.035em] text-[#F5F3EE]">
+          Benchmark
         </h1>
-        <div className="text-[15px] text-ink/60 leading-relaxed max-w-[480px] mb-12">
-          A solo journal, no edits, no guests. Short check-ins on what I&apos;m working on, what&apos;s frustrating me, and small wins.
+
+        <div
+          aria-hidden="true"
+          className="relative h-[30px] mt-5 border-b border-[#2a2b32]"
+        >
+          <div
+            className="absolute inset-x-0 bottom-0 h-[12px] bg-no-repeat"
+            style={{
+              backgroundImage: RULER_TICKS,
+              backgroundSize: "100% 12px, 100% 6px",
+              backgroundPosition: "left bottom, left bottom",
+            }}
+          />
+          <div className="absolute bottom-0 left-[7%] w-[2px] h-[30px] bg-gold" />
         </div>
 
-        <div className="flex flex-col gap-4">
-
-          {/* Personal Journal */}
-          <div className="rounded-xl bg-gold/[0.07] border border-gold/40 p-6 sm:p-7">
-            <div className="flex items-center justify-between mb-4">
-              <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-gold/75">
-                Personal Journal
-              </div>
-              <div className="font-mono text-[10.5px] tracking-[0.06em] uppercase text-ink/35">
-                Daily-ish
-              </div>
-            </div>
-            <div className="font-heading text-xl font-semibold text-ink mb-2.5">
-              Short entries, no editing
-            </div>
-            <div className="text-[13.5px] text-ink/70 leading-relaxed max-w-[460px] mb-6">
-              Quick daily-ish check-ins on what I&apos;m working on, what&apos;s frustrating me, and small wins in
-              self-improvement. Five to ten minutes, unscripted.
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <a
-                href="https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs uppercase tracking-[0.04em] border border-white/15 rounded-md px-3.5 py-2 text-ink/70 hover:text-ink hover:border-white/30 transition-colors"
-              >
-                Spotify
-              </a>
-              <a
-                href="https://podcasts.apple.com/tw/podcast/pieter-borremans/id1893263919?l=en-GB"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs uppercase tracking-[0.04em] border border-white/15 rounded-md px-3.5 py-2 text-ink/70 hover:text-ink hover:border-white/30 transition-colors"
-              >
-                Apple
-              </a>
-              <a
-                href="https://music.amazon.com/podcasts/051af7fe-5f1a-4168-a97f-baa269a30408/pieter-borremans"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs uppercase tracking-[0.04em] border border-white/15 rounded-md px-3.5 py-2 text-ink/70 hover:text-ink hover:border-white/30 transition-colors"
-              >
-                Amazon
-              </a>
-              <a
-                href="https://www.youtube.com/@pieterborremans"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs uppercase tracking-[0.04em] border border-white/15 rounded-md px-3.5 py-2 text-ink/70 hover:text-ink hover:border-white/30 transition-colors"
-              >
-                YouTube
-              </a>
-              <a
-                href="https://www.tiktok.com/@borremanspieter"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs uppercase tracking-[0.04em] border border-white/15 rounded-md px-3.5 py-2 text-ink/70 hover:text-ink hover:border-white/30 transition-colors"
-              >
-                TikTok
-              </a>
-            </div>
-          </div>
-
-
-        </div>
-
-        <p className="mt-[72px] pt-[22px] border-t border-white/10 text-[15px] text-ink/60">
-          Echo Room is now an English-learning show, so it lives on the{" "}
-          <Link
-            href="/creator"
-            className="text-ink underline decoration-ink/30 underline-offset-[3px] hover:decoration-ink/60 transition-colors"
-          >
-            creator page
-          </Link>{" "}
-          with the other three.
+        <p className="font-sans text-[20px] leading-relaxed text-ink/80 mt-8 mb-10 max-w-[600px]">
+          My podcast. I talk about what I&apos;m building and what I&apos;m figuring out along the way.
         </p>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {PLATFORMS.map((p) => (
+            <a
+              key={p.label}
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs uppercase tracking-[0.04em] border border-white/15 rounded-md px-3.5 py-2 text-ink/70 hover:text-ink hover:border-white/30 transition-colors"
+            >
+              {p.label}
+            </a>
+          ))}
+        </div>
       </div>
     </main>
   );

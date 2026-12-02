@@ -26,7 +26,7 @@ const redditMono = Reddit_Mono({
 
 const firaSans = Fira_Sans({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "800"],
   variable: "--font-heading",
 });
 
