@@ -26,7 +26,7 @@ const webPageSchema = {
 // --- Data: edit content here, not in the JSX. ---
 
 type Stage = "idea" | "progress" | "live";
-type Tier = "live" | "build" | "crashed";
+type Tier = "live" | "build" | "paused" | "crashed";
 
 interface Project {
   name: string;
@@ -37,9 +37,10 @@ interface Project {
   tier: Tier;
   stage: Stage;
   type: string;
-  since: string;
-  earned: number;
+  since?: string; // row hidden when missing
+  earned?: number; // row hidden when missing
   beta?: boolean;
+  note?: string; // short line under the blurb
 }
 
 interface CrashedProject extends Project {
@@ -62,18 +63,19 @@ const flagship = {
 };
 
 const projects: Project[] = [
-  { name: "Sorano", domain: "sorano.space", url: "https://sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Active", tier: "live", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, beta: true },
   { name: "TWO Docs", domain: "two.so", url: "https://two.so", blurb: "Docs for bloggers and small teams, with a built-in split-view screen.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 0, beta: true },
-  { name: "Aegos Intel", domain: "aegosintel.com", url: "https://aegosintel.com", blurb: "B2B intelligence tool.", status: "In progress", tier: "build", stage: "progress", type: "SaaS, B2B", since: "2026", earned: 0 },
+  { name: "Study Brew", domain: "studybrew.co", url: "https://www.studybrew.co", blurb: "Note-taking app for English learners.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C" },
+  { name: "Aegos Intel", domain: "aegosintel.com", url: "https://aegosintel.com", blurb: "B2B intelligence tool.", status: "Paused", tier: "paused", stage: "progress", type: "SaaS, B2B", since: "2026", earned: 0 },
+  { name: "Liyo", domain: "liyo.dev", url: "https://liyo.dev", blurb: "A shelf for developers: one shareable page for your stack, tools, books, and desk.", status: "Paused", tier: "paused", stage: "progress", type: "SaaS, social", since: "2026", earned: 0, note: "Will merge into Sorano in 2027." },
+  { name: "Sorano", domain: "sorano.space", url: "https://sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Active", tier: "live", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, beta: true },
   { name: "Kiroka", domain: "kiroka.xyz", url: "https://kiroka.xyz", blurb: "A free subscription tracker, kept alive by donations.", status: "Active", tier: "live", stage: "live", type: "Free, donation", since: "2025", earned: 0 },
   { name: "Harova", domain: "harova.xyz", url: "https://harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "In progress", tier: "build", stage: "progress", type: "Web directory", since: "2026", earned: 0 },
   { name: "Echo Room", domain: "echoroom.xyz", url: "https://echoroom.xyz", blurb: "A B2 English podcast about ordinary life, part of Study Brew.", status: "On time", tier: "live", stage: "live", type: "Audio", since: "2026", earned: 0 },
-  { name: "Liyo", domain: "liyo.dev", url: "https://liyo.dev", blurb: "A shelf for developers: one shareable page for your stack, tools, books, and desk.", status: "In progress", tier: "build", stage: "progress", type: "SaaS, social", since: "2026", earned: 0 },
 ];
 
 const crashed: CrashedProject[] = []; // empty for now, populated later
 
-const LAST_UPDATED = "Nov 26, 2026";
+const LAST_UPDATED = "Dec 3, 2026";
 
 // --- Helpers ---
 
@@ -114,6 +116,12 @@ const TIER_STYLE: Record<Tier, { fill: string; dot: string; pillText: string; pi
     dot: "bg-gold shadow-[0_0_8px_rgba(232,185,35,0.55)]",
     pillText: "text-gold",
     pillBg: "rgba(232,185,35,0.15)",
+  },
+  paused: {
+    fill: "rgba(245,243,238,0.25)",
+    dot: "bg-ink/50",
+    pillText: "text-ink/60",
+    pillBg: "rgba(245,243,238,0.08)",
   },
   crashed: {
     fill: "rgba(194,59,59,0.45)",
@@ -228,13 +236,14 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
         }
       />
-      <p className="text-xs text-ink/50 leading-relaxed mt-2 mb-4">{project.blurb}</p>
+      <p className={`text-xs text-ink/50 leading-relaxed mt-2 ${project.note ? "mb-1.5" : "mb-4"}`}>{project.blurb}</p>
+      {project.note && <p className="text-xs text-ink/40 leading-relaxed mb-4">{project.note}</p>}
       <StageTrack stage={project.stage} tier={project.tier} />
       <LeaderRows
         rows={[
           { label: "Type", value: project.type },
-          { label: "Since", value: project.since },
-          { label: "Earned", value: formatUSD(project.earned) },
+          ...(project.since ? [{ label: "Since", value: project.since }] : []),
+          ...(project.earned !== undefined ? [{ label: "Earned", value: formatUSD(project.earned) }] : []),
         ]}
       />
     </>
@@ -297,6 +306,7 @@ const placeholderClassName =
 export default function Projects() {
   const liveCount = projects.filter((p) => p.tier === "live").length + 1; // +1 for the flagship
   const buildCount = projects.filter((p) => p.tier === "build").length;
+  const pausedCount = projects.filter((p) => p.tier === "paused").length;
   const crashedCount = crashed.length;
 
   const statLabel = "font-mono text-[9px] sm:text-[11px] tracking-[0.05em] uppercase";
@@ -427,11 +437,11 @@ export default function Projects() {
           {projects.map((project) => (
             <ProjectCard key={project.name} project={project} />
           ))}
-          <Link href="/idea-bench" className={placeholderClassName}>
+          <a href="https://www.pieterborremans.com/idea-bench" className={`${placeholderClassName} group`}>
             <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink/40">Next one</div>
             <div className="text-base font-semibold text-ink/55 mt-1.5">Probably on the idea bench</div>
-            <div className="font-mono text-[11px] text-gold mt-2.5">See the bench</div>
-          </Link>
+            <div className="text-xs text-ink/40 mt-2.5 group-hover:text-ink/60 transition-colors">See the Idea Bench →</div>
+          </a>
         </div>
 
         {/* Crashed */}
@@ -458,7 +468,7 @@ export default function Projects() {
         {/* Footer strip */}
         <div className="flex items-center justify-between border-t border-hairline pt-5 font-mono text-[12px] text-ink/45">
           <span>
-            {projects.length + 1} running · {liveCount} live · {buildCount} building · {crashedCount} crashed
+            {projects.length + 1} running · {liveCount} live · {buildCount} building · {pausedCount} paused · {crashedCount} crashed
           </span>
           <span>Updated {LAST_UPDATED}</span>
         </div>
