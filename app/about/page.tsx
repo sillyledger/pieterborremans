@@ -103,7 +103,7 @@ export default function About() {
           <p>
             Alongside it I make the English shows: Story Valley, Study Brew, Story Brew, and
             Echo Room. See all the shows at{" "}
-            <Link href="https://www.pieterborremans.com/creator" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
+            <Link href="https://www.pieterborremans.com/creator" className="text-gold underline decoration-dotted decoration-gold/50 underline-offset-4 hover:decoration-gold transition-colors">
               /creator
             </Link>
             .
