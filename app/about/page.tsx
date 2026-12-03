@@ -87,12 +87,23 @@ export default function About() {
           <p>
             For years I worked in the weeds of business and digital strategy. Somewhere along
             the way I realized the work I care about most is the part that reaches people, so
-            I build for that. TWO Docs (two.so) is docs for bloggers and small teams, with a
-            split-view screen built in. Study Brew (studybrew.co) is a live note-taking app
-            that helps English learners keep the words and sentences they want to remember.
+            I build for that.
+          </p>
+          <p>
+            <a href="https://www.two.so" target="_blank" rel="noopener noreferrer" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
+              TWO Docs
+            </a>{" "}
+            is docs for bloggers and small teams, with a split-view screen built in.{" "}
+            <a href="https://studybrew.co" target="_blank" rel="noopener noreferrer" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
+              Study Brew
+            </a>{" "}
+            is a live note-taking app that helps English learners keep the words and sentences
+            they want to remember.
+          </p>
+          <p>
             Alongside it I make the English shows: Story Valley, Study Brew, Story Brew, and
             Echo Room. See all the shows at{" "}
-            <Link href="/creator" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
+            <Link href="https://www.pieterborremans.com/creator" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
               /creator
             </Link>
             .

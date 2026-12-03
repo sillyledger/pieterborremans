@@ -23,11 +23,11 @@ export default function Contact() {
 
           {/* Email — featured card, the actual action */}
           <a
-            href="mailto:p@ryoka.xyz"
+            href="mailto:pieter@point7.be"
             className="w-[190px] min-h-[150px] rounded-xl bg-gold/[0.07] border border-gold/40 p-[22px] flex flex-col justify-between hover:border-gold/60 transition-colors"
           >
             <div className="font-mono text-[10.5px] tracking-[0.06em] uppercase text-gold/75">Email</div>
-            <div className="font-mono text-base text-ink font-semibold">p@ryoka.xyz</div>
+            <div className="font-mono text-base text-ink font-semibold">pieter@point7.be</div>
           </a>
 
           {/* Sponsorship */}
