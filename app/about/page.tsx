@@ -20,7 +20,7 @@ export default function About() {
         </div>
 
         <h1 className="font-heading text-[34px] font-normal leading-[1.4] tracking-[-0.005em] mt-4">
-          I stripped things back.
+          I found my place and purpose
         </h1>
 
         {/* Photo + intro sentence — two-column hero, rest of the page stays single column */}
@@ -36,20 +36,16 @@ export default function About() {
             />
           </div>
           <p className="text-[18px] leading-[1.75] text-ink/85">
-            I&apos;m Pieter Borremans. Writer, content creator, and{" "}
-            <Link href="https://www.ryoka.xyz/" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
-              founder
-            </Link>
-            . I was born in Asia but raised in Belgium.
+            I&apos;m Pieter Borremans. Writer, content creator, blogger, and software
+            builder. I was born in Jakarta, Indonesia and raised in Brussels, Belgium.
           </p>
         </div>
 
         <div className="text-[18px] leading-[1.75] text-ink/85 mt-6 space-y-[18px]">
           <p>
-            Being raised in the center of Brussels, and having spent my early adulthood in
-            Antwerp for university, I went on a trip that never ended when I moved abroad. An
-            emotional rollercoaster ride that started 25 years ago. And now, I plan to share
-            the past, present, and future.
+            Raised in the center of Brussels, I went on a trip that never ended when I moved
+            abroad. An emotional rollercoaster that started 25 years ago. Now I write, make
+            audio, and build software, and I plan to share the past, present, and future.
           </p>
         </div>
 
@@ -60,7 +56,7 @@ export default function About() {
               Background
             </div>
             <div className="text-[13px] text-ink leading-relaxed">
-              Brussels &rarr; Antwerp &rarr; abroad 25 years
+              Jakarta &rarr; Brussels &rarr; Taichung
             </div>
           </div>
           <div className="flex-1 bg-[#1D1E22] border border-gold rounded-[10px] p-4 rotate-1">
@@ -68,7 +64,7 @@ export default function About() {
               Focus
             </div>
             <div className="text-[13px] text-ink leading-relaxed">
-              Writing, Ryoka Group, Study Brew
+              Writing, blogging, TWO Docs, Study Brew, English shows
             </div>
           </div>
           <div className="flex-1 bg-[#1D1E22] border border-white/10 rounded-[10px] p-4 -rotate-1">
@@ -76,8 +72,8 @@ export default function About() {
               Say hello
             </div>
             <div className="text-[13px] text-ink leading-relaxed">
-              <a href="mailto:p@ryoka.xyz" className="hover:text-ink/70 transition-colors">
-                p@ryoka.xyz
+              <a href="mailto:pieter@point7.be" className="hover:text-ink/70 transition-colors">
+                pieter@point7.be
               </a>
             </div>
           </div>
@@ -86,14 +82,20 @@ export default function About() {
         <div className="text-[18px] leading-[1.75] text-ink/85 space-y-[18px]">
           <p>
             This site is where I think out loud, share what I&apos;m learning, and document
-            the process of building something meaningful after a period that asked a lot of
-            me.
+            building something after a period that asked a lot of me.
           </p>
           <p>
-            I spent years in the weeds of business and digital strategy, but somewhere along
-            the way, I realized the work I care most about is the stuff that connects.
-            Writing that offers honest, useful ideas and content that actually means
-            something to the person reading it. So I stripped things back.
+            For years I worked in the weeds of business and digital strategy. Somewhere along
+            the way I realized the work I care about most is the part that reaches people, so
+            I build for that. TWO Docs (two.so) is docs for bloggers and small teams, with a
+            split-view screen built in. Study Brew (studybrew.co) is a live note-taking app
+            that helps English learners keep the words and sentences they want to remember.
+            Alongside it I make the English shows: Story Valley, Study Brew, Story Brew, and
+            Echo Room. See all the shows at{" "}
+            <Link href="/creator" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
+              /creator
+            </Link>
+            .
           </p>
           <p>
             Here you&apos;ll find my blog, where I write about content, creativity, and the
