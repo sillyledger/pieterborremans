@@ -90,11 +90,11 @@ export default function About() {
             I build for that.
           </p>
           <p>
-            <a href="https://www.two.so" target="_blank" rel="noopener noreferrer" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
+            <a href="https://www.two.so" target="_blank" rel="noopener noreferrer" className="text-gold underline decoration-dotted decoration-gold/50 underline-offset-4 hover:decoration-gold transition-colors">
               TWO Docs
             </a>{" "}
             is docs for bloggers and small teams, with a split-view screen built in.{" "}
-            <a href="https://studybrew.co" target="_blank" rel="noopener noreferrer" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
+            <a href="https://studybrew.co" target="_blank" rel="noopener noreferrer" className="text-gold underline decoration-dotted decoration-gold/50 underline-offset-4 hover:decoration-gold transition-colors">
               Study Brew
             </a>{" "}
             is a live note-taking app that helps English learners keep the words and sentences
