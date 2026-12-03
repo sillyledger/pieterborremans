@@ -63,8 +63,8 @@ const flagship = {
 };
 
 const projects: Project[] = [
-  { name: "TWO Docs", domain: "two.so", url: "https://two.so", blurb: "Docs for bloggers and small teams, with a built-in split-view screen.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 0, beta: true },
-  { name: "Study Brew", domain: "studybrew.co", url: "https://www.studybrew.co", blurb: "Note-taking app for English learners.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C" },
+  { name: "TWO Docs", domain: "two.so", url: "https://two.so", blurb: "Docs for bloggers and small teams, with a built-in split-view screen.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 49.5, beta: true },
+  { name: "Study Brew", domain: "studybrew.co", url: "https://www.studybrew.co", blurb: "Note-taking app for English learners.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 0 },
   { name: "Aegos Intel", domain: "aegosintel.com", url: "https://aegosintel.com", blurb: "B2B intelligence tool.", status: "Paused", tier: "paused", stage: "progress", type: "SaaS, B2B", since: "2026", earned: 0 },
   { name: "Liyo", domain: "liyo.dev", url: "https://liyo.dev", blurb: "A shelf for developers: one shareable page for your stack, tools, books, and desk.", status: "Paused", tier: "paused", stage: "progress", type: "SaaS, social", since: "2026", earned: 0, note: "Will merge into Sorano in 2027." },
   { name: "Sorano", domain: "sorano.space", url: "https://sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Active", tier: "live", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, beta: true },
