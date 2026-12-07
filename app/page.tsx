@@ -56,10 +56,15 @@ export default async function Home() {
                   </Link>
                 </div>
               </div>
-              <div className="bg-gold text-bg px-2 sm:px-3 py-1.5 sm:py-2 rounded-md text-center flex flex-col gap-0.5">
-                <div className="text-[10px] sm:text-xs font-bold font-mono">OnPoint VC</div>
+              <a
+                href="https://point7.be"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gold text-bg px-2 sm:px-3 py-1.5 sm:py-2 rounded-md text-center flex flex-col gap-0.5"
+              >
+                <div className="text-[10px] sm:text-xs font-bold font-mono">Point7</div>
                 <div className="text-[8px] sm:text-[9px] font-mono font-medium text-bg/65">by Ryoka Group</div>
-              </div>
+              </a>
             </div>
 
             {/* $168M challenge — matches Founder's featured pattern, in red */}

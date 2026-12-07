@@ -73,8 +73,8 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             Questions about any of this? Email me at{" "}
-            <a href="mailto:p@ryoka.xyz" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
-              p@ryoka.xyz
+            <a href="mailto:p@point7.be" className="underline decoration-ink/30 hover:decoration-ink/60 transition-colors">
+              p@point7.be
             </a>.
           </p>
         </div>

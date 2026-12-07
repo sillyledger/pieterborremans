@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 
 const DESCRIPTION =
-  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm OnPoint VC to Sorano, TWO Docs, Aegos Intel, Kiroka, Harova, Echo Room, and Liyo.";
+  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to Sorano, TWO Docs, Aegos Intel, Kiroka, Harova, Echo Room, and Liyo.";
 
 export const metadata: Metadata = {
   title: "Projects | Pieter Borremans",
@@ -53,12 +53,12 @@ const flagship = {
   name: "Ryoka Group",
   entityUrl: "https://ryokagroup.com",
   entityDomain: "ryokagroup.com",
-  armName: "OnPoint VC",
-  armUrl: "https://onpointvc.com",
-  armDomain: "onpointvc.com",
+  armName: "Point7",
+  armUrl: "https://point7.be",
+  armDomain: "point7.be",
   since: "2026",
   blurb:
-    "Ryoka Group is the parent company of OnPoint VC and its portfolio of businesses, products, and investments.",
+    "Ryoka Group is the parent company of Point7 and its portfolio of businesses, products, and investments.",
   earned: 0,
 };
 
