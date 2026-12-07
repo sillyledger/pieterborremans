@@ -72,8 +72,8 @@ export default function About() {
               Say hello
             </div>
             <div className="text-[13px] text-ink leading-relaxed">
-              <a href="mailto:pieter@point7.be" className="hover:text-ink/70 transition-colors">
-                pieter@point7.be
+              <a href="mailto:p@point7.be" className="hover:text-ink/70 transition-colors">
+                p@point7.be
               </a>
             </div>
           </div>

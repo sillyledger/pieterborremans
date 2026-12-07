@@ -79,16 +79,31 @@ const personSchema = {
     { "@type": "Place", name: "Taichung, Taiwan" },
     { "@type": "Place", name: "London, United Kingdom" },
   ],
-  worksFor: {
-    "@type": "Organization",
-    "@id": "https://ryokagroup.com/#organization",
-    name: "Ryoka Group",
-  },
+  worksFor: [
+    {
+      "@type": "Organization",
+      "@id": "https://ryokagroup.com/#organization",
+      name: "Ryoka Group",
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://point7.be/#organization",
+      name: "Point7",
+      url: "https://point7.be",
+      parentOrganization: {
+        "@type": "Organization",
+        "@id": "https://ryokagroup.com/#organization",
+        name: "Ryoka Group",
+        url: "https://ryokagroup.com",
+      },
+    },
+  ],
   sameAs: [
     "https://ryokagroup.com/founder",
     "https://www.indiehacker.blog",
     "https://echoroom.xyz/about",
-    "https://ryoka.xyz",
+    "https://ryokagroup.com",
+    "https://point7.be",
     "https://www.linkedin.com/in/pieter-borremans/",
     "https://medium.com/@borremanspieter",
     "https://www.youtube.com/@PieterBorremans",
