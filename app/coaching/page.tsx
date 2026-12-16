@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import { SITE_URL } from "@/lib/site";
 
@@ -131,12 +132,13 @@ const PLANS: Plan[] = [
   },
 ];
 
-const START = [
+const START: { n: string; title: string; text: string; href?: string }[] = [
   { n: "01", title: "Fit call", text: "15 minutes, free. You tell me where you are stuck." },
   {
     n: "02",
     title: "Terms",
     text: "One page on what we do and what coaching is not. You reply \"I agree\".",
+    href: "/coaching/terms",
   },
   { n: "03", title: "Invoice", text: "I send a PayPal invoice. You pay before the first call." },
   { n: "04", title: "First call", text: "We book it at the end of the fit call." },
@@ -340,6 +342,14 @@ export default function Coaching() {
                   {s.title}
                 </h3>
                 <p className="text-[14px] leading-[1.7] text-[#9a9a9f]">{s.text}</p>
+                {s.href && (
+                  <Link
+                    href={s.href}
+                    className="inline-block mt-3 text-[14px] text-gold hover:underline underline-offset-4"
+                  >
+                    Read the terms
+                  </Link>
+                )}
               </div>
             ))}
           </div>
