@@ -5,7 +5,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PLANS = ["Not sure yet", "1-month sprint", "3-month sprint", "Something else"];
 
 const APPLY_INBOX = "p@point7.be";
-const FROM = "Pieter Borremans <journal@pieterborremans.com>";
+const FROM = "Pieter Borremans <coaching@pieterborremans.com>";
 
 // Remove HTML tags and control characters. Used on every user value.
 function clean(value: string): string {
@@ -111,6 +111,7 @@ export async function POST(request: NextRequest) {
     const { error } = await resend.emails.send({
       from: FROM,
       to: email,
+      replyTo: APPLY_INBOX,
       subject: "I got your application",
       text: `Thanks ${firstName}. I read every application myself and reply within two days. If it fits, we book a 15-minute call. You do not need to do anything until then.`,
     });
