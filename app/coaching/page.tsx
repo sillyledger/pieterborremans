@@ -31,12 +31,28 @@ export const metadata: Metadata = {
 // --- Data: edit content here, not in the JSX. ---
 
 const CONTACT_EMAIL = "p@point7.be";
-const SPOTS = "Open spots: 3 of 5";
 
 // One constant per plan: change the price here.
-const PRICE_1_MONTH = "$X";
-const PRICE_3_MONTH = "$X";
-const PRICE_MONTHLY = "$X";
+const PRICE_1_MONTH = "$600";
+const PRICE_3_MONTH = "$1,500";
+
+const WHY = [
+  {
+    n: "01",
+    title: "AI stops helping",
+    text: "After a day of coding with AI, talking your business through with it feels worse. And nothing is at stake for it.",
+  },
+  {
+    n: "02",
+    title: "Someone notices",
+    text: "You set a goal and I bring it back next week. You miss a check-in and I ask where you went.",
+  },
+  {
+    n: "03",
+    title: "No performing",
+    text: "No audience, no pitch, no posting. You talk about the business as it is. I listen first and advise when it helps.",
+  },
+];
 
 const STEPS = [
   {
@@ -58,7 +74,7 @@ const STEPS = [
 
 const FIT = [
   "You build or write alone and lose steam after the first weeks",
-  "You doubt your progress and compare yourself to others",
+  "You spend all day on screens and have nobody to talk to about the business",
   "You know what to do and still put it off",
   "You want someone to set the bar with you and check it",
 ];
@@ -92,7 +108,7 @@ const PLANS: Plan[] = [
     name: "3-month sprint",
     price: PRICE_3_MONTH,
     period: "one-time payment",
-    badge: "15% off",
+    badge: "Save $300",
     features: [
       "12 weekly calls",
       "Daily check-ins",
@@ -103,12 +119,27 @@ const PLANS: Plan[] = [
     featured: true,
   },
   {
-    name: "Monthly",
-    price: PRICE_MONTHLY,
-    period: "per month, cancel anytime",
-    features: ["Weekly calls", "Daily check-ins", "Written goals after each call"],
-    cta: "Join monthly",
+    name: "Something else",
+    price: "Custom",
+    period: "priced after we talk",
+    features: [
+      "A different length or rhythm",
+      "A co-founder pair or a small team",
+      "A specific need the plans do not cover",
+    ],
+    cta: "Tell me what you need",
   },
+];
+
+const START = [
+  { n: "01", title: "Fit call", text: "15 minutes, free. You tell me where you are stuck." },
+  {
+    n: "02",
+    title: "Terms",
+    text: "One page on what we do and what coaching is not. You reply \"I agree\".",
+  },
+  { n: "03", title: "Invoice", text: "I send a PayPal invoice. You pay before the first call." },
+  { n: "04", title: "First call", text: "We book it at the end of the fit call." },
 ];
 
 const FAQ = [
@@ -118,7 +149,7 @@ const FAQ = [
   },
   {
     q: "Is this therapy?",
-    a: "No. It is coaching for people who build things. If something comes up that needs a professional, I will tell you plainly.",
+    a: "No. It is coaching for people who build things. I cannot promise absolute confidentiality. If something comes up that needs a professional, I will tell you plainly.",
   },
   {
     q: "What if I miss a week?",
@@ -130,7 +161,15 @@ const FAQ = [
   },
   {
     q: "Can I stop early?",
-    a: "Monthly plans cancel anytime. Sprints are one-time payments, so we agree the length up front and finish it together.",
+    a: "Sprints are one-time payments, so we agree the length up front and finish it together.",
+  },
+  {
+    q: "Is it voice or text?",
+    a: "Voice first. The weekly call is live. Daily check-ins can be a short message or a voice note, whichever is easier that day.",
+  },
+  {
+    q: "How do I pay?",
+    a: "By PayPal invoice, before the first call. Bank transfer is possible on request.",
   },
 ];
 
@@ -157,12 +196,11 @@ export default function Coaching() {
         <section>
           <div className={`${label} text-gold`}>1:1 coaching for solo founders</div>
           <h1 className="font-heading text-[30px] sm:text-[40px] font-semibold leading-[1.25] tracking-[-0.005em] mt-4">
-            Keep showing up. Aim higher each week.
+            Close the laptop. Talk to a person.
           </h1>
           <p className="text-[18px] leading-[1.75] text-ink/85 mt-6">
-            Building alone is a mental game before it is a technical one. Every week we look at what
-            you did, set your next goals together, and push them a little past where you would set
-            them yourself.
+            Building alone is a mental game before it is a technical one. A weekly call and a daily
+            voice note, with someone who notices when you go quiet.
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
             <a href="#apply" className={btnGold}>
@@ -172,10 +210,28 @@ export default function Coaching() {
               See the plans
             </a>
           </div>
-          <div className="font-mono text-[12px] text-[#6f6f75] mt-5">{SPOTS}</div>
         </section>
 
-        {/* 2. How a week works */}
+        {/* 2. Why a person */}
+        <section className="mt-[72px]">
+          <h2 className={h2}>Why a person</h2>
+          <p className={sub}>
+            You can talk to AI about your business at any hour. Here is where it falls short.
+          </p>
+          <div className="grid min-[700px]:grid-cols-3 gap-4">
+            {WHY.map((s) => (
+              <div key={s.n} className={`${card} p-6`}>
+                <div className="font-mono text-[13px] text-gold mb-3">{s.n}</div>
+                <h3 className="font-heading font-semibold text-[18px] leading-[1.3] mb-2">
+                  {s.title}
+                </h3>
+                <p className="text-[14px] leading-[1.7] text-[#9a9a9f]">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. How a week works */}
         <section className="mt-[72px]">
           <h2 className={h2}>How a week works</h2>
           <p className={sub}>The rhythm is simple and it does not change. That is the point.</p>
@@ -192,7 +248,7 @@ export default function Coaching() {
           </div>
         </section>
 
-        {/* 3. Who this is for */}
+        {/* 4. Who this is for */}
         <section className="mt-[72px]">
           <h2 className={h2}>Who this is for</h2>
           <p className={sub}>
@@ -228,7 +284,7 @@ export default function Coaching() {
           </div>
         </section>
 
-        {/* 4. Plans */}
+        {/* 5. Plans */}
         <section id="plans" className="mt-[72px] scroll-mt-8">
           <h2 className={h2}>Plans</h2>
           <p className={sub}>Same coaching in every plan. Choose how long you want to commit.</p>
@@ -267,12 +323,29 @@ export default function Coaching() {
             ))}
           </div>
           <p className="text-[14px] leading-[1.7] text-[#9a9a9f] mt-6">
-            Five clients at a time, so each one gets real attention. Not sure about the fit? Apply
-            first, we talk for 15 minutes, and then you decide.
+            Maximum 5 clients at the same time. Not sure about the fit? Apply first, we talk for 15
+            minutes, and then you decide.
           </p>
         </section>
 
-        {/* 5. Questions */}
+        {/* 6. How it starts */}
+        <section className="mt-[72px]">
+          <h2 className={h2}>How it starts</h2>
+          <p className={sub}>Four steps, no forms.</p>
+          <div className="grid min-[700px]:grid-cols-4 gap-4">
+            {START.map((s) => (
+              <div key={s.n} className={`${card} p-6`}>
+                <div className="font-mono text-[13px] text-gold mb-3">{s.n}</div>
+                <h3 className="font-heading font-semibold text-[18px] leading-[1.3] mb-2">
+                  {s.title}
+                </h3>
+                <p className="text-[14px] leading-[1.7] text-[#9a9a9f]">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 7. Questions */}
         <section className="mt-[72px]">
           <h2 className={`${h2} mb-6`}>Questions</h2>
           <div className="space-y-3">
@@ -299,7 +372,7 @@ export default function Coaching() {
           </div>
         </section>
 
-        {/* 6. Apply */}
+        {/* 8. Apply */}
         <section id="apply" className="mt-[72px] scroll-mt-8 text-center">
           <h2 className={h2}>Tell me where you are stuck</h2>
           <p className="text-[16px] leading-[1.7] text-[#9a9a9f] max-w-[520px] mx-auto mb-7">
