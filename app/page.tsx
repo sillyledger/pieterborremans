@@ -2,6 +2,7 @@ import Link from "next/link";
 import PhotoStrip from "@/components/PhotoStrip";
 import Header from "@/components/Header";
 import NewsletterForm from "@/components/NewsletterForm";
+import CoachingCta from "@/components/CoachingCta";
 import { getPosts } from "@/lib/posts";
 
 // Static, regenerated at most once a day (or on demand via /api/revalidate).
@@ -148,6 +149,11 @@ export default async function Home() {
 
       {/* Newsletter, then the gallery last before the footer */}
       <div className="max-w-[750px] mx-auto px-7 pb-10">
+        {/* Coaching call-to-action */}
+        <div className="mt-10">
+          <CoachingCta />
+        </div>
+
         {/* Newsletter signup */}
         <div className="mt-10">
           <div className="border border-[#2a2a2e] bg-[#1c1c1f] rounded-2xl p-10">

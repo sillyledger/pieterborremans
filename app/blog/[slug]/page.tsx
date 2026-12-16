@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import AuthorBioBox from "@/components/AuthorBioBox";
 import NewsletterForm from "@/components/NewsletterForm";
+import CoachingCta from "@/components/CoachingCta";
 import { getPosts, getPostBySlug, categories } from "@/lib/posts";
 import { findSeriesForPost } from "@/lib/series";
 
@@ -126,6 +127,10 @@ export default async function BlogPost({
         />
 
         <div className="mt-14">
+          <CoachingCta />
+        </div>
+
+        <div className="mt-6">
           <div className="border border-[#2a2a2e] bg-[#1c1c1f] rounded-2xl p-10">
             <div className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-gold mb-3">
               The journal
