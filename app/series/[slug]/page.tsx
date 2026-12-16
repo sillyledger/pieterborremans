@@ -44,8 +44,8 @@ export async function generateMetadata({
   const s = getActiveSeries(slug);
   if (!s) return {};
   return {
-    title: `${s.title} | Series | Pieter Borremans`,
-    description: firstSentence(s.intro ?? s.description),
+    title: s.seoTitle ?? `${s.title} | Series | Pieter Borremans`,
+    description: s.seoDescription ?? firstSentence(s.intro ?? s.description),
     alternates: { canonical: `/series/${s.slug}` },
   };
 }
@@ -178,7 +178,11 @@ export default async function SeriesDetailPage({
 
         {/* Start here */}
         {published > 0 && (
-          <div className="flex flex-col min-[560px]:flex-row min-[560px]:items-center justify-between gap-2 bg-[#1D1E22] border border-white/10 rounded-xl px-5 py-4 text-[14px] mb-12">
+          <div
+            className={`flex flex-col min-[560px]:flex-row min-[560px]:items-center justify-between gap-2 bg-[#1D1E22] border border-white/10 rounded-xl px-5 py-4 text-[14px] ${
+              s.about ? "mb-5" : "mb-12"
+            }`}
+          >
             <span className="text-ink/60">New here? It reads best in order.</span>
             <Link
               href={`/blog/${posts[0].slug}`}
@@ -187,6 +191,26 @@ export default async function SeriesDetailPage({
               Start with part 1
             </Link>
           </div>
+        )}
+
+        {/* About */}
+        {s.about && (
+          <p className="text-[15px] text-ink/60 leading-relaxed max-w-[580px] mb-12">
+            {s.aboutLink ? (
+              <>
+                {s.about.split(s.aboutLink.text)[0]}
+                <Link
+                  href={s.aboutLink.href}
+                  className="underline underline-offset-2 hover:text-ink/80 transition-colors"
+                >
+                  {s.aboutLink.text}
+                </Link>
+                {s.about.split(s.aboutLink.text)[1]}
+              </>
+            ) : (
+              s.about
+            )}
+          </p>
         )}
 
         {/* Timeline */}

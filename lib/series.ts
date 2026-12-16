@@ -8,6 +8,13 @@ export type Series = {
   shortName: string; // last breadcrumb on /series/[slug]
   description: string;
   intro?: string; // longer lead paragraph on the detail page
+  // Optional paragraph under the "start here" guide, with one inline link:
+  // `about` must contain `aboutLink.text` exactly once.
+  about?: string;
+  aboutLink?: { text: string; href: string };
+  // Optional overrides for the detail page <title> and meta description.
+  seoTitle?: string;
+  seoDescription?: string;
   status: "active" | "planned";
   statusNote?: string; // shown instead of the part count for planned series
   totalParts?: number; // planned length incl. unpublished parts; undefined = open-ended
@@ -61,6 +68,24 @@ export const series: Series[] = [
       "tencent-cloud-cos-wechat-pay-alipay-hurdles",
       "building-study-brew-4-mvp-polished-alipay-works-website",
     ],
+  },
+  {
+    slug: "small-bets-portfolio",
+    title: "Building a small bets portfolio",
+    shortName: "Small bets portfolio",
+    description:
+      "Small builds that bring in revenue dollar by dollar, starting with a directory I almost buried. The graveyard stays open.",
+    intro:
+      "In 2027 I want a small bets portfolio that brings in revenue dollar by dollar. First goal: cover my monthly costs. This series follows every bet as it happens, including the ones that end up back in the graveyard.",
+    about:
+      "The idea is simple. Instead of one big swing, I build 10 to 30 small things that each need a reason to exist and a way to make a few dollars. Some will work. Some will end up in SourToast, my personal graveyard. Every bet counts toward the $168M challenge, even the tiny ones.",
+    aboutLink: { text: "$168M challenge", href: "/168" },
+    seoTitle: "Building a small bets portfolio | Pieter Borremans",
+    seoDescription:
+      "My 2027 attempt at a small bets portfolio, one tiny build at a time, starting with a directory I almost buried.",
+    status: "active",
+    // No totalParts: open-ended, always shows one "next part" slot.
+    postSlugs: ["small-bets-portfolio-2027-168m-challenge"],
   },
 ];
 
