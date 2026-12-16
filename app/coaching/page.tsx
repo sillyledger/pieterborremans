@@ -140,7 +140,11 @@ const START: { n: string; title: string; text: string; href?: string }[] = [
     text: "One page on what we do and what coaching is not. You reply \"I agree\".",
     href: "/coaching/terms",
   },
-  { n: "03", title: "Invoice", text: "I send a PayPal invoice. You pay before the first call." },
+  {
+    n: "03",
+    title: "Payment",
+    text: "I send you the payment details. Pay by PayPal, crypto or bank transfer before the first call.",
+  },
   { n: "04", title: "First call", text: "We book it at the end of the fit call." },
 ];
 
@@ -171,7 +175,7 @@ const FAQ = [
   },
   {
     q: "How do I pay?",
-    a: "By PayPal invoice, before the first call. Bank transfer is possible on request.",
+    a: "By PayPal, crypto or bank transfer, before the first call. After the fit call I send you the details for the one you choose.",
   },
 ];
 

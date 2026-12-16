@@ -35,7 +35,7 @@ const LAST_UPDATED = "December 2026";
 
 const SUMMARY = [
   { label: "Calls", text: "Weekly, 45 minutes, plus daily check-ins" },
-  { label: "Payment", text: "In full before the first call, by PayPal invoice" },
+  { label: "Payment", text: "In full before the first call, by PayPal, crypto or bank transfer" },
   { label: "Reschedule", text: "With at least 24 hours notice" },
   { label: "Refund", text: "Full refund before the first call" },
 ];
@@ -66,7 +66,7 @@ const CLAUSES: { n: string; title: string; paragraphs: string[] }[] = [
     n: "04",
     title: "Payment",
     paragraphs: [
-      "Sprints are paid in full before the first call, by PayPal invoice. Bank transfer is possible on request. All prices are in US dollars.",
+      "Sprints are paid in full before the first call. You can pay by PayPal, crypto (stablecoin) or bank transfer. I send the payment details after the fit call, never publicly. All prices are in US dollars. For crypto and bank transfer, you cover your own network and transfer fees, so the full amount arrives.",
     ],
   },
   {
@@ -81,7 +81,7 @@ const CLAUSES: { n: string; title: string; paragraphs: string[] }[] = [
     n: "06",
     title: "Refunds",
     paragraphs: [
-      "If you stop before the first call, I refund the full payment. After the first call, calls already used are not refunded. If I end the coaching early, I refund the calls you have not used.",
+      "If you stop before the first call, I refund the full payment. After the first call, calls already used are not refunded. If I end the coaching early, I refund the calls you have not used. Refunds are sent the same way you paid.",
     ],
   },
   {
@@ -146,7 +146,7 @@ export default function CoachingTerms() {
         <div className="max-w-[620px]">
           <p className="text-[16px] leading-[1.8] text-ink/80">
             These are the terms for 1:1 coaching with me. They are short on purpose. They apply to
-            our work once you reply &quot;I agree&quot; to my email or pay the invoice.
+            our work once you reply &quot;I agree&quot; to my email or send the payment.
           </p>
 
           <div className="grid min-[700px]:grid-cols-2 gap-4 mt-8">
@@ -183,7 +183,7 @@ export default function CoachingTerms() {
               How to accept
             </h2>
             <p className="text-[16px] leading-[1.8] text-ink/80 mb-5">
-              Reply &quot;I agree&quot; to my email with this link, or pay the invoice. Either one
+              Reply &quot;I agree&quot; to my email with this link, or send the payment. Either one
               means you have read these terms and accept them.
             </p>
             <div className="flex flex-wrap gap-3">
