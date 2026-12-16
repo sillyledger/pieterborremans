@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
+import CoachingApplyForm from "@/components/CoachingApplyForm";
 import { SITE_URL } from "@/lib/site";
 
 const TITLE = "1:1 Coaching for Solo Founders | Pieter Borremans";
@@ -30,8 +31,6 @@ export const metadata: Metadata = {
 };
 
 // --- Data: edit content here, not in the JSX. ---
-
-const CONTACT_EMAIL = "p@point7.be";
 
 // One constant per plan: change the price here.
 const PRICE_1_MONTH = "$600";
@@ -393,9 +392,9 @@ export default function Coaching() {
             Send a few lines about what you are building and what is hard right now. I reply within
             two days.
           </p>
-          <a href={`mailto:${CONTACT_EMAIL}`} className={btnGold}>
-            Apply for a spot
-          </a>
+          <div className="max-w-[520px] mx-auto">
+            <CoachingApplyForm />
+          </div>
         </section>
       </div>
     </main>

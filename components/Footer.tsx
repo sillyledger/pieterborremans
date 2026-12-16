@@ -8,6 +8,7 @@ const navLinks = [
   { label: "Podcast", href: "/podcast" },
   { label: "Creator", href: "/creator" },
   { label: "Projects", href: "/projects" },
+  { label: "Coaching", href: "/coaching" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
   { label: "Newsletter", href: "/newsletter" },
@@ -18,6 +19,7 @@ const legalLinks = [
   { label: "Privacy policy", href: "/privacy-policy" },
   { label: "Affiliate disclaimer", href: "/affiliate-disclaimer" },
   { label: "Terms", href: "/terms" },
+  { label: "Coaching terms", href: "/coaching/terms" },
 ];
 
 export default async function Footer() {
