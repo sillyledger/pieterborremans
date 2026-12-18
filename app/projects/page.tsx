@@ -72,7 +72,9 @@ const projects: Project[] = [
   { name: "Kiroka", domain: "kiroka.xyz", url: "https://kiroka.xyz", blurb: "A free subscription tracker, kept alive by donations.", status: "Active", tier: "live", stage: "live", type: "Free, donation", since: "2025", earned: 0 },
 ];
 
-const crashed: CrashedProject[] = []; // empty for now, populated later
+const crashed: CrashedProject[] = [
+  { name: "Harova", domain: "harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "Crashed", tier: "crashed", stage: "progress", type: "Web directory", since: "2026", ran: "2026", cause: "Lives on in SourToast" },
+];
 
 const LAST_UPDATED = "Dec 3, 2026";
 
