@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 
 const DESCRIPTION =
-  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to Sorano, TWO Docs, Aegos Intel, Kiroka, Harova, Echo Room, and Liyo.";
+  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to Sorano, TWO Docs, Aegos Intel, Kiroka, Stackdesk, Echo Room, and Liyo.";
 
 export const metadata: Metadata = {
   title: "Projects | Pieter Borremans",
@@ -69,7 +69,7 @@ const projects: Project[] = [
   { name: "Liyo", domain: "liyo.dev", url: "https://liyo.dev", blurb: "A shelf for developers: one shareable page for your stack, tools, books, and desk.", status: "Paused", tier: "paused", stage: "progress", type: "SaaS, social", since: "2026", earned: 0, note: "Will merge into Sorano in 2027." },
   { name: "Sorano", domain: "sorano.space", url: "https://sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Active", tier: "live", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, beta: true },
   { name: "Kiroka", domain: "kiroka.xyz", url: "https://kiroka.xyz", blurb: "A free subscription tracker, kept alive by donations.", status: "Active", tier: "live", stage: "live", type: "Free, donation", since: "2025", earned: 0 },
-  { name: "Harova", domain: "harova.xyz", url: "https://harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "In progress", tier: "build", stage: "progress", type: "Web directory", since: "2026", earned: 0 },
+  { name: "Stackdesk", domain: "stackdesk.work", url: "https://stackdesk.work", blurb: "A directory of software and tools with free listings.", status: "Active", tier: "live", stage: "live", type: "Web directory", since: "2026", earned: 0 },
   { name: "Echo Room", domain: "echoroom.xyz", url: "https://echoroom.xyz", blurb: "A B2 English podcast about ordinary life, part of Study Brew.", status: "On time", tier: "live", stage: "live", type: "Audio", since: "2026", earned: 0 },
 ];
 
