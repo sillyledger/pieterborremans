@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 export const metadata: Metadata = {
   title: "About | Pieter Borremans",
   description:
-    "Pieter Borremans is a writer, content creator, and founder based in Taichung, Taiwan. He writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
+    "Pieter Borremans is a writer, content creator, and founder based in Taichung, Taiwan and London, UK. He writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
 };
 
 export default function About() {
