@@ -33,7 +33,7 @@ const firaSans = Fira_Sans({
 export const metadata: Metadata = {
   title: "Pieter Borremans | Content creator, blogger, and entrepreneur",
   description:
-    "Pieter Borremans is a writer, content creator, and founder based in Taichung, Taiwan and London, UK. He writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
+    "Pieter Borremans is a writer, content creator, and founder based in Taichung, Taiwan. He writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
   metadataBase: new URL(SITE_URL),
   // Self-referencing canonical on every page (pages that set their own
   // override it). Resolved from the path only, so ?q= / ?s= search links
@@ -44,6 +44,7 @@ export const metadata: Metadata = {
 // Canonical entity graph — same @id as ryokagroup.com/founder, indiehacker.blog/about,
 // and echoroom.xyz/about, so Google treats all four as describing the same Person.
 // Keep sameAs, jobTitle, and description in sync across all four sites.
+// Last synced 2026-12-18: Taichung only, new LinkedIn URL.
 // Site-wide (root layout) rather than page-specific: this is static, universal
 // identity data, not page content — same category as Organization schema.
 const personSchema = {
@@ -75,10 +76,7 @@ const personSchema = {
       addressCountry: "BE",
     },
   },
-  homeLocation: [
-    { "@type": "Place", name: "Taichung, Taiwan" },
-    { "@type": "Place", name: "London, United Kingdom" },
-  ],
+  homeLocation: [{ "@type": "Place", name: "Taichung, Taiwan" }],
   worksFor: [
     {
       "@type": "Organization",
@@ -104,11 +102,13 @@ const personSchema = {
     "https://echoroom.xyz/about",
     "https://ryokagroup.com",
     "https://point7.be",
-    "https://www.linkedin.com/in/pieter-borremans/",
+    "https://www.linkedin.com/in/pieterborremans/",
     "https://medium.com/@borremanspieter",
     "https://www.youtube.com/@PieterBorremans",
     "https://github.com/sillyledger",
     "https://www.pinterest.com/borremanspieter",
+    "https://pieter.tw",
+    "https://www.f6s.com/member/pieterborremans",
   ],
 };
 

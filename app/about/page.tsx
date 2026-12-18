@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 export const metadata: Metadata = {
   title: "About | Pieter Borremans",
   description:
-    "Pieter Borremans is a writer, content creator, and founder based in Taichung, Taiwan and London, UK. He writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
+    "Pieter Borremans is a writer, content creator, and founder based in Taichung, Taiwan. He writes about entrepreneurship, independent business-building, and the unfiltered reality of creating things online.",
 };
 
 export default function About() {
@@ -116,7 +116,7 @@ export default function About() {
           <p>
             You can also find me on{" "}
             <Link
-              href="https://www.linkedin.com/in/pieter-borremans/"
+              href="https://www.linkedin.com/in/pieterborremans/"
               className="text-gold underline decoration-dotted decoration-gold/50 underline-offset-4 hover:decoration-gold transition-colors"
             >
               LinkedIn

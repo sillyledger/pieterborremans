@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Photo Gallery | Pieter Borremans",
   description:
-    "Unfiltered photos from Pieter Borremans — building, writing, and living between Taichung and London.",
+    "Unfiltered photos from Pieter Borremans — building, writing, and living in Taichung, Taiwan.",
 };
 
 
@@ -17,7 +17,7 @@ function GalleryJsonLd() {
     "@type": "ImageGallery",
     name: "Photo Gallery | Pieter Borremans",
     description:
-      "Unfiltered photos from Pieter Borremans — building, writing, and living between Taichung and London.",
+      "Unfiltered photos from Pieter Borremans — building, writing, and living in Taichung, Taiwan.",
     url: `${SITE_URL}/gallery`,
     image: photos.map((photo) => ({
       "@type": "ImageObject",

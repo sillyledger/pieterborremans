@@ -54,7 +54,7 @@ export default function Contact() {
           </div>
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <a
-              href="https://www.linkedin.com/in/pieter-borremans/"
+              href="https://www.linkedin.com/in/pieterborremans/"
               className="group flex items-center gap-3 pl-3 pr-5 py-3 rounded-full bg-[#1D1E22] border border-white/10 hover:border-gold/50 hover:bg-gold/[0.06] transition-colors"
             >
               <span className="w-[30px] h-[30px] rounded-full border border-gold/35 group-hover:border-gold/70 flex items-center justify-center font-mono text-[10.5px] font-bold text-gold transition-colors">in</span>
