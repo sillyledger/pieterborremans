@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Creator", href: "/creator" },
   { label: "Projects", href: "/projects" },
   { label: "Coaching", href: "/coaching" },
+  { label: "Sponsored posts", href: "/sponsored-posts" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
   { label: "Newsletter", href: "/newsletter" },
@@ -18,7 +19,6 @@ const navLinks = [
 const legalLinks = [
   { label: "Privacy policy", href: "/privacy-policy" },
   { label: "Affiliate disclaimer", href: "/affiliate-disclaimer" },
-  { label: "Sponsored posts", href: "/sponsored-posts" },
   { label: "Terms", href: "/terms" },
   { label: "Coaching terms", href: "/coaching/terms" },
 ];
