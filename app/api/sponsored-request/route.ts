@@ -6,8 +6,8 @@ const ACCESS = ["Yes, I can give access", "Free plan available", "No"];
 
 const REQUEST_INBOX = "p@point7.be";
 
-// Same sender the coaching form uses, unless RESEND_FROM_EMAIL overrides it.
-const DEFAULT_FROM = "Pieter Borremans <coaching@pieterborremans.com>";
+// Default sender, unless RESEND_FROM_EMAIL overrides it.
+const DEFAULT_FROM = "Pieter Borremans <request@pieterborremans.com>";
 
 // Per-IP limit. In-memory, so it resets on cold starts and isn't shared
 // between serverless instances: a basic brake, not a hard guarantee.
