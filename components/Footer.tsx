@@ -18,6 +18,7 @@ const navLinks = [
 const legalLinks = [
   { label: "Privacy policy", href: "/privacy-policy" },
   { label: "Affiliate disclaimer", href: "/affiliate-disclaimer" },
+  { label: "Sponsored posts", href: "/sponsored-posts" },
   { label: "Terms", href: "/terms" },
   { label: "Coaching terms", href: "/coaching/terms" },
 ];
