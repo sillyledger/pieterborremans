@@ -67,6 +67,7 @@ export const series: Series[] = [
       "building-study-brew-3-beta-quietly-live",
       "tencent-cloud-cos-wechat-pay-alipay-hurdles",
       "building-study-brew-4-mvp-polished-alipay-works-website",
+      "building-study-brew-5-dictionary-challenge-tencent-cloud-failing-claude",
     ],
   },
   {
