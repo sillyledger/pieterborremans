@@ -86,7 +86,10 @@ export const series: Series[] = [
       "My 2027 attempt at a small bets portfolio, one tiny build at a time, starting with a directory I almost buried.",
     status: "active",
     // No totalParts: open-ended, always shows one "next part" slot.
-    postSlugs: ["small-bets-portfolio-2027-168m-challenge"],
+    postSlugs: [
+      "small-bets-portfolio-2027-168m-challenge",
+      "small-bet-1-rebranding-directory-stackdesk",
+    ],
   },
 ];
 
