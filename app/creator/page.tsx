@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Noto_Serif_TC } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/Header";
 
 const DESCRIPTION =
@@ -12,10 +12,15 @@ export const metadata: Metadata = {
 };
 
 // Only used for the three characters in the Chinese name card.
-const notoSerifTC = Noto_Serif_TC({
+const notoSerifTC = localFont({
+  src: "../fonts/noto-serif-tc-name-500-normal.woff2",
   weight: "500",
+  style: "normal",
+  display: "swap",
   preload: false,
   variable: "--font-cjk",
+  adjustFontFallback: "Times New Roman",
+  declarations: [{ prop: "font-family", value: "Noto Serif TC" }],
 });
 
 // --- Data: edit content here, not in the JSX. ---

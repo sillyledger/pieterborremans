@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Open_Sans, Reddit_Mono, Fira_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import SearchModal from "@/components/SearchModal";
 import "./globals.css";
@@ -12,22 +12,105 @@ export const revalidate = 86400;
 
 const GA_MEASUREMENT_ID = "G-QGDD5MLN6M";
 
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Fonts are stored in app/fonts (from the @fontsource packages), so builds
+// don't download anything. The open-sans and reddit-mono files are variable
+// fonts: one file covers every weight listed.
+const openSans = localFont({
+  src: [
+    { path: "./fonts/open-sans-latin-wght-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/open-sans-latin-wght-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/open-sans-latin-wght-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/open-sans-latin-wght-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/open-sans-latin-wght-normal.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-sans",
+  display: "swap",
+  declarations: [
+    { prop: "font-family", value: "Open Sans" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+    },
+  ],
 });
 
-const redditMono = Reddit_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const redditMono = localFont({
+  src: [
+    { path: "./fonts/reddit-mono-latin-wght-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/reddit-mono-latin-wght-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/reddit-mono-latin-wght-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-mono",
+  display: "swap",
+  declarations: [
+    { prop: "font-family", value: "Reddit Mono" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+    },
+  ],
 });
 
-const firaSans = Fira_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "800"],
+const firaSans = localFont({
+  src: [
+    { path: "./fonts/fira-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/fira-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/fira-sans-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-heading",
+  display: "swap",
+  declarations: [
+    { prop: "font-family", value: "Fira Sans" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+    },
+  ],
+});
+
+// Pinyin letters (ā, ī, ū) in posts and on /creator. Same family names as
+// above; only downloaded on pages that contain these letters.
+const openSansExt = localFont({
+  src: [
+    { path: "./fonts/open-sans-latin-ext-wght-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/open-sans-latin-ext-wght-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/open-sans-latin-ext-wght-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/open-sans-latin-ext-wght-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/open-sans-latin-ext-wght-normal.woff2", weight: "800", style: "normal" },
+  ],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-family", value: "Open Sans" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+    },
+  ],
+});
+
+const redditMonoExt = localFont({
+  src: [
+    { path: "./fonts/reddit-mono-latin-ext-wght-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/reddit-mono-latin-ext-wght-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/reddit-mono-latin-ext-wght-normal.woff2", weight: "700", style: "normal" },
+  ],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-family", value: "Reddit Mono" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+    },
+  ],
 });
 
 export const metadata: Metadata = {
