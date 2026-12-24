@@ -77,7 +77,7 @@ const crashed: CrashedProject[] = [
   { name: "Kira", domain: "kirapulse.com", blurb: "Domain, SSL and DNS monitoring, with one health score.", status: "Crashed", tier: "crashed", stage: "progress", type: "SaaS, B2B", since: "2026", earned: 0, ran: "Never launched", cause: "Shut down in December 2026" },
   { name: "Strevius", domain: "strevius.com", blurb: "A knowledge base and project tool for teams, like Notion.", status: "Crashed", tier: "crashed", stage: "progress", type: "SaaS, B2B", since: "2026", earned: 0, ran: "Never launched", cause: "Shut down in December 2026" },
   { name: "Harova", domain: "harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "Crashed", tier: "crashed", stage: "live", type: "Web directory", since: "2026", ran: "2026", cause: "Reborn as Stackdesk" },
-  { name: "Kiroka", domain: "kiroka.xyz", blurb: "A free subscription tracker. It worked, but the brand didn't fit.", status: "Crashed", tier: "crashed", stage: "live", type: "Free, donation", since: "2026", earned: 0, ran: "2026", cause: "Lives on in SourToast" },
+  { name: "Kiroka", domain: "kiroka.xyz", blurb: "A free subscription tracker. It worked, but the brand didn't fit.", status: "Crashed", tier: "crashed", stage: "live", type: "Free, donation", since: "2026", earned: 0, ran: "2026", cause: "Nobody used it" },
   { name: "Aegos Intel", domain: "aegosintel.com", blurb: "A PitchBook competitor for company data. It never got built. The domain now serves a different purpose: aegos, my personal AI brain.", status: "Crashed", tier: "crashed", stage: "idea", type: "SaaS, B2B", since: "2026", earned: 0, ran: "Never", cause: "Reborn as aegos" },
 ];
 
