@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 
 const DESCRIPTION =
-  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to Sorano, TWO Docs, aegos, Stackdesk, Echo Room, and Liyo, plus the crashed ones: Harova, Kiroka, and Aegos Intel.";
+  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to TWO Docs, aegos, Stackdesk, and Echo Room, plus the crashed ones: Sorano, Liyo, Harova, Kiroka, and Aegos Intel.";
 
 export const metadata: Metadata = {
   title: "Projects | Pieter Borremans",
@@ -68,18 +68,18 @@ const projects: Project[] = [
   { name: "TWO Docs", domain: "two.so", url: "https://two.so", blurb: "Docs for bloggers and small teams, with a built-in split-view screen.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 49.5, tag: "In beta" },
   { name: "Study Brew", domain: "studybrew.co", url: "https://www.studybrew.co", blurb: "Note-taking app for English learners.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 0 },
   { name: "Stackdesk", domain: "stackdesk.work", url: "https://stackdesk.work", blurb: "A directory of software and tools with free listings.", status: "Active", tier: "live", stage: "live", type: "Web directory", since: "2026", earned: 0 },
-  { name: "Sorano", domain: "sorano.space", url: "https://sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Active", tier: "live", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, tag: "In beta" },
   { name: "aegos", domain: "aegosintel.com", url: "https://aegosintel.com", blurb: "A personal AI brain: files about how I work and what I've decided, so any AI can read them first. It's a non-commercial experiment, built only for me.", status: "Active", tier: "build", look: "live", stage: "progress", type: "Personal experiment", since: "2026", earned: 0, earnedLabel: "Non-commercial", tag: "Experiment" },
-  { name: "Liyo", domain: "liyo.dev", url: "https://liyo.dev", blurb: "A shelf for developers: one shareable page for your stack, tools, books, and desk.", status: "Paused", tier: "paused", stage: "progress", type: "SaaS, social", since: "2026", earned: 0, note: "Will merge into Sorano in 2027." },
 ];
 
 const crashed: CrashedProject[] = [
+  { name: "Sorano", domain: "sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Crashed", tier: "crashed", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, ran: "2026", cause: "Lives on in Point7 OS" },
+  { name: "Liyo", domain: "liyo.dev", blurb: "A shelf for developers: one shareable page for your stack, tools, books, and desk.", status: "Crashed", tier: "crashed", stage: "progress", type: "SaaS, social", since: "2026", earned: 0, ran: "2026", cause: "Shut down in December 2026" },
   { name: "Harova", domain: "harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "Crashed", tier: "crashed", stage: "live", type: "Web directory", since: "2026", ran: "2026", cause: "Lives on in SourToast" },
   { name: "Kiroka", domain: "kiroka.xyz", blurb: "A free subscription tracker. It worked, but the brand didn't fit.", status: "Crashed", tier: "crashed", stage: "live", type: "Free, donation", since: "2025", earned: 0, ran: "2025", cause: "Lives on in SourToast" },
   { name: "Aegos Intel", domain: "aegosintel.com", blurb: "A PitchBook competitor for company data. It never got built. The domain now serves a different purpose: aegos, my personal AI brain.", status: "Crashed", tier: "crashed", stage: "idea", type: "SaaS, B2B", since: "2026", earned: 0, ran: "Never", cause: "Reborn as aegos" },
 ];
 
-const LAST_UPDATED = "Dec 24, 2026";
+const LAST_UPDATED = "Dec 25, 2026";
 
 // --- Helpers ---
 
@@ -479,7 +479,7 @@ export default function Projects() {
         {/* Footer strip */}
         <div className="flex items-center justify-between border-t border-hairline pt-5 font-mono text-[12px] text-ink/45">
           <span>
-            {projects.length + 1} running · {liveCount} live · {buildCount} building · {pausedCount} paused · {crashedCount} crashed
+            {projects.length + 1} running · {liveCount} live · {buildCount} building{pausedCount > 0 && ` · ${pausedCount} paused`} · {crashedCount} crashed
           </span>
           <span>Updated {LAST_UPDATED}</span>
         </div>
