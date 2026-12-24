@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 
 const DESCRIPTION =
-  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to TWO Docs, aegos, Stackdesk, and Echo Room, plus the crashed ones: Sorano, Liyo, Harova, Kiroka, and Aegos Intel.";
+  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to TWO Docs, aegos, Stackdesk, and Echo Room, plus the crashed ones: Sorano, Liyo, Kira, Strevius, Harova, Kiroka, and Aegos Intel.";
 
 export const metadata: Metadata = {
   title: "Projects | Pieter Borremans",
@@ -74,8 +74,10 @@ const projects: Project[] = [
 const crashed: CrashedProject[] = [
   { name: "Sorano", domain: "sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Crashed", tier: "crashed", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, ran: "2026", cause: "Lives on in Point7 OS" },
   { name: "Liyo", domain: "liyo.dev", blurb: "A shelf for developers: one shareable page for your stack, tools, books, and desk.", status: "Crashed", tier: "crashed", stage: "progress", type: "SaaS, social", since: "2026", earned: 0, ran: "2026", cause: "Shut down in December 2026" },
-  { name: "Harova", domain: "harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "Crashed", tier: "crashed", stage: "live", type: "Web directory", since: "2026", ran: "2026", cause: "Lives on in SourToast" },
-  { name: "Kiroka", domain: "kiroka.xyz", blurb: "A free subscription tracker. It worked, but the brand didn't fit.", status: "Crashed", tier: "crashed", stage: "live", type: "Free, donation", since: "2025", earned: 0, ran: "2025", cause: "Lives on in SourToast" },
+  { name: "Kira", domain: "kirapulse.com", blurb: "Domain, SSL and DNS monitoring, with one health score.", status: "Crashed", tier: "crashed", stage: "progress", type: "SaaS, B2B", since: "2026", earned: 0, ran: "Never launched", cause: "Shut down in December 2026" },
+  { name: "Strevius", domain: "strevius.com", blurb: "A knowledge base and project tool for teams, like Notion.", status: "Crashed", tier: "crashed", stage: "progress", type: "SaaS, B2B", since: "2026", earned: 0, ran: "Never launched", cause: "Shut down in December 2026" },
+  { name: "Harova", domain: "harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "Crashed", tier: "crashed", stage: "live", type: "Web directory", since: "2026", ran: "2026", cause: "Reborn as Stackdesk" },
+  { name: "Kiroka", domain: "kiroka.xyz", blurb: "A free subscription tracker. It worked, but the brand didn't fit.", status: "Crashed", tier: "crashed", stage: "live", type: "Free, donation", since: "2026", earned: 0, ran: "2026", cause: "Lives on in SourToast" },
   { name: "Aegos Intel", domain: "aegosintel.com", blurb: "A PitchBook competitor for company data. It never got built. The domain now serves a different purpose: aegos, my personal AI brain.", status: "Crashed", tier: "crashed", stage: "idea", type: "SaaS, B2B", since: "2026", earned: 0, ran: "Never", cause: "Reborn as aegos" },
 ];
 
