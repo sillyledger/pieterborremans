@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 
 const DESCRIPTION =
-  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to Sorano, TWO Docs, Aegos Intel, Kiroka, Stackdesk, Echo Room, and Liyo.";
+  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to Sorano, TWO Docs, aegos, Stackdesk, Echo Room, and Liyo, plus the crashed ones: Harova and Kiroka.";
 
 export const metadata: Metadata = {
   title: "Projects | Pieter Borremans",
@@ -39,7 +39,9 @@ interface Project {
   type: string;
   since?: string; // row hidden when missing
   earned?: number; // row hidden when missing
-  beta?: boolean;
+  earnedLabel?: string; // shown instead of the amount, e.g. "Non-commercial"
+  tag?: string; // outlined pill before the status, e.g. "In beta"
+  look?: Tier; // colors only, when they differ from the tier used for the counts
   note?: string; // short line under the blurb
 }
 
@@ -63,20 +65,20 @@ const flagship = {
 };
 
 const projects: Project[] = [
-  { name: "TWO Docs", domain: "two.so", url: "https://two.so", blurb: "Docs for bloggers and small teams, with a built-in split-view screen.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 49.5, beta: true },
+  { name: "TWO Docs", domain: "two.so", url: "https://two.so", blurb: "Docs for bloggers and small teams, with a built-in split-view screen.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 49.5, tag: "In beta" },
   { name: "Study Brew", domain: "studybrew.co", url: "https://www.studybrew.co", blurb: "Note-taking app for English learners.", status: "Live", tier: "live", stage: "live", type: "SaaS, B2B & B2C", since: "2026", earned: 0 },
   { name: "Stackdesk", domain: "stackdesk.work", url: "https://stackdesk.work", blurb: "A directory of software and tools with free listings.", status: "Active", tier: "live", stage: "live", type: "Web directory", since: "2026", earned: 0 },
-  { name: "Sorano", domain: "sorano.space", url: "https://sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Active", tier: "live", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, beta: true },
-  { name: "Aegos Intel", domain: "aegosintel.com", url: "https://aegosintel.com", blurb: "B2B intelligence tool.", status: "Paused", tier: "paused", stage: "progress", type: "SaaS, B2B", since: "2026", earned: 0 },
+  { name: "Sorano", domain: "sorano.space", url: "https://sorano.space", blurb: "Public roadmaps for indie founders who build in the open.", status: "Active", tier: "live", stage: "live", type: "SaaS, indie", since: "2026", earned: 0, tag: "In beta" },
+  { name: "aegos", domain: "aegosintel.com", url: "https://aegosintel.com", blurb: "A personal AI brain: files about how I work and what I've decided, so any AI can read them first. It's a non-commercial experiment, built only for me.", status: "Active", tier: "build", look: "live", stage: "progress", type: "Personal experiment", since: "2026", earned: 0, earnedLabel: "Non-commercial", tag: "Experiment" },
   { name: "Liyo", domain: "liyo.dev", url: "https://liyo.dev", blurb: "A shelf for developers: one shareable page for your stack, tools, books, and desk.", status: "Paused", tier: "paused", stage: "progress", type: "SaaS, social", since: "2026", earned: 0, note: "Will merge into Sorano in 2027." },
-  { name: "Kiroka", domain: "kiroka.xyz", url: "https://kiroka.xyz", blurb: "A free subscription tracker, kept alive by donations.", status: "Active", tier: "live", stage: "live", type: "Free, donation", since: "2025", earned: 0 },
 ];
 
 const crashed: CrashedProject[] = [
   { name: "Harova", domain: "harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "Crashed", tier: "crashed", stage: "progress", type: "Web directory", since: "2026", ran: "2026", cause: "Lives on in SourToast" },
+  { name: "Kiroka", domain: "kiroka.xyz", blurb: "A free subscription tracker. It worked, but the brand didn't fit.", status: "Crashed", tier: "crashed", stage: "live", type: "Free, donation", since: "2025", earned: 0, ran: "2025", cause: "Lives on in SourToast" },
 ];
 
-const LAST_UPDATED = "Dec 3, 2026";
+const LAST_UPDATED = "Dec 24, 2026";
 
 // --- Helpers ---
 
@@ -220,6 +222,7 @@ function CardHeader({ project, pill }: { project: Project; pill: ReactNode }) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
+  const look = project.look ?? project.tier;
   const className =
     "block bg-[#1D1E22] border border-hairline rounded-xl p-[18px] hover:border-white/15 transition-colors";
   const content = (
@@ -228,23 +231,23 @@ function ProjectCard({ project }: { project: Project }) {
         project={project}
         pill={
           <div className="flex items-center gap-1.5">
-            {project.beta && (
+            {project.tag && (
               <span className="font-mono text-[9px] uppercase px-2 py-[3px] rounded-full whitespace-nowrap border border-ink/20 text-ink/60 bg-transparent">
-                In beta
+                {project.tag}
               </span>
             )}
-            <StatusPill tier={project.tier}>{project.status}</StatusPill>
+            <StatusPill tier={look}>{project.status}</StatusPill>
           </div>
         }
       />
       <p className={`text-xs text-ink/50 leading-relaxed mt-2 ${project.note ? "mb-1.5" : "mb-4"}`}>{project.blurb}</p>
       {project.note && <p className="text-xs text-ink/40 leading-relaxed mb-4">{project.note}</p>}
-      <StageTrack stage={project.stage} tier={project.tier} />
+      <StageTrack stage={project.stage} tier={look} />
       <LeaderRows
         rows={[
           { label: "Type", value: project.type },
           ...(project.since ? [{ label: "Since", value: project.since }] : []),
-          ...(project.earned !== undefined ? [{ label: "Earned", value: formatUSD(project.earned) }] : []),
+          ...(project.earned !== undefined ? [{ label: "Earned", value: project.earnedLabel ?? formatUSD(project.earned) }] : []),
         ]}
       />
     </>
@@ -301,6 +304,12 @@ function SectionLabel({ left, right }: { left: string; right?: string }) {
 
 const placeholderClassName =
   "border border-dashed border-hairline rounded-xl bg-transparent min-h-[220px] flex flex-col items-center justify-center text-center";
+
+// The placeholder box closes a two-column grid. After an even number of cards
+// it would sit alone in its row, so it takes the full width instead.
+function placeholderSpan(cardCount: number): string {
+  return cardCount % 2 === 0 ? "sm:col-span-2" : "";
+}
 
 // --- Page ---
 
@@ -438,7 +447,7 @@ export default function Projects() {
           {projects.map((project) => (
             <ProjectCard key={project.name} project={project} />
           ))}
-          <a href="https://www.pieterborremans.com/idea-bench" className={`${placeholderClassName} group`}>
+          <a href="https://www.pieterborremans.com/idea-bench" className={`${placeholderClassName} ${placeholderSpan(projects.length)} group`}>
             <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink/40">Next one</div>
             <div className="text-base font-semibold text-ink/55 mt-1.5">Probably on the idea bench</div>
             <div className="text-xs text-ink/40 mt-2.5 group-hover:text-ink/60 transition-colors">See the Idea Bench →</div>
@@ -455,7 +464,7 @@ export default function Projects() {
             {crashed.map((project) => (
               <CrashedCard key={project.name} project={project} />
             ))}
-            <div className={placeholderClassName}>
+            <div className={`${placeholderClassName} ${placeholderSpan(crashedCount)}`}>
               <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink/40">
                 Space reserved
               </div>
