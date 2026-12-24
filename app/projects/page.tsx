@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 
 const DESCRIPTION =
-  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to Sorano, TWO Docs, aegos, Stackdesk, Echo Room, and Liyo, plus the crashed ones: Harova and Kiroka.";
+  "Everything Pieter Borremans has built, launched, or crashed into along the way, from Ryoka Group and its operating arm Point7 to Sorano, TWO Docs, aegos, Stackdesk, Echo Room, and Liyo, plus the crashed ones: Harova, Kiroka, and Aegos Intel.";
 
 export const metadata: Metadata = {
   title: "Projects | Pieter Borremans",
@@ -46,7 +46,7 @@ interface Project {
 }
 
 interface CrashedProject extends Project {
-  ran: string; // e.g. "2024 to 2025"
+  ran: string; // e.g. "2024 to 2025"; stage is how far it got before crashing
   cause: string;
   postUrl?: string; // link to post-mortem blog post
 }
@@ -74,8 +74,9 @@ const projects: Project[] = [
 ];
 
 const crashed: CrashedProject[] = [
-  { name: "Harova", domain: "harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "Crashed", tier: "crashed", stage: "progress", type: "Web directory", since: "2026", ran: "2026", cause: "Lives on in SourToast" },
+  { name: "Harova", domain: "harova.xyz", blurb: "A curated directory of tools, a few new ones added every day.", status: "Crashed", tier: "crashed", stage: "live", type: "Web directory", since: "2026", ran: "2026", cause: "Lives on in SourToast" },
   { name: "Kiroka", domain: "kiroka.xyz", blurb: "A free subscription tracker. It worked, but the brand didn't fit.", status: "Crashed", tier: "crashed", stage: "live", type: "Free, donation", since: "2025", earned: 0, ran: "2025", cause: "Lives on in SourToast" },
+  { name: "Aegos Intel", domain: "aegosintel.com", blurb: "A PitchBook competitor for company data. It never got built. The domain now serves a different purpose: aegos, my personal AI brain.", status: "Crashed", tier: "crashed", stage: "idea", type: "SaaS, B2B", since: "2026", earned: 0, ran: "Never", cause: "Reborn as aegos" },
 ];
 
 const LAST_UPDATED = "Dec 24, 2026";
@@ -137,7 +138,7 @@ const TIER_STYLE: Record<Tier, { fill: string; dot: string; pillText: string; pi
 // --- Components ---
 
 function StageTrack({ stage, tier }: { stage: Stage; tier: Tier }) {
-  const position = tier === "crashed" ? 100 : STAGE_POSITION[stage];
+  const position = STAGE_POSITION[stage];
   const style = TIER_STYLE[tier];
 
   return (
