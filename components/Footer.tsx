@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Coaching", href: "/coaching" },
   { label: "Sponsored posts", href: "/sponsored-posts" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Playlist", href: "/playlist" },
   { label: "About", href: "/about" },
   { label: "Newsletter", href: "/newsletter" },
   { label: "Contact", href: "/contact" },
