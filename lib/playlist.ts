@@ -27,8 +27,8 @@ export async function getSongs(): Promise<Song[]> {
     .order("position", { ascending: true });
 
   if (error || !data) {
-    // Throw rather than returning [] (same as getPosts): the build fails, or
-    // ISR keeps serving the last good page.
+    // Throw rather than returning []: a failed read must not look like an
+    // empty playlist.
     throw new Error(`Failed to fetch playlist songs: ${error?.message ?? "no data"}`);
   }
 

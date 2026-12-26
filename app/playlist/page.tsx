@@ -3,9 +3,11 @@ import localFont from "next/font/local";
 import Playlist from "./Playlist";
 import { getSongs } from "@/lib/playlist";
 
-// Static, like the rest of the site, but refreshed hourly: the
-// /api/revalidate webhook only covers blog posts.
-export const revalidate = 3600;
+// Unlike the rest of the site, never cached: the page and its Supabase request
+// run on every visit, so dashboard changes show after a refresh.
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "Playlist",

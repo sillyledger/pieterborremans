@@ -90,7 +90,7 @@ export default function Playlist({ songs, fontClassName }: { songs: Song[]; font
   const labels = [...new Set(songs.flatMap((song) => song.labels))];
   const visibleSongs = activeLabel ? songs.filter((song) => song.labels.includes(activeLabel)) : songs;
 
-  // The page is static, so ?song= is read in the browser.
+  // ?song= is read in the browser, not on the server.
   useIsomorphicLayoutEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("song");
     if (slug && songs.some((song) => song.slug === slug)) setSelectedSlug(slug);
