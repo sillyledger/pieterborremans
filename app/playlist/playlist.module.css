@@ -1,0 +1,249 @@
+/* Everything here is scoped to /playlist. The site footer comes from the root
+   layout, so it is hidden only while this page is on screen. */
+body:has(.page) > footer {
+  display: none;
+}
+
+.page {
+  /* Extended files first: they only cover accented letters, which the
+     automatic Times/Arial fallbacks would otherwise claim. */
+  --serif: var(--playlist-serif-ext), var(--playlist-serif), "Songti SC", serif;
+  --sans: var(--playlist-sans-ext), var(--playlist-sans), "PingFang SC", sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 0.7s;
+}
+
+.inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 32px 64px 96px;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.home {
+  display: inline-block;
+  font-size: 14px;
+}
+
+.home:hover,
+.links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  column-gap: 64px;
+  align-items: start;
+  margin-top: 56px;
+}
+
+.header {
+  grid-column: 1;
+  min-width: 0;
+  margin-bottom: 40px;
+}
+
+.heading {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 12px;
+}
+
+.label {
+  flex: none;
+  padding: 8px 0;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.label[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.songs {
+  grid-area: 2 / 1;
+  min-width: 0;
+}
+
+.songs > li + li {
+  margin-top: 12px;
+}
+
+.title {
+  max-width: 100%;
+  font-family: var(--serif);
+  font-size: clamp(40px, 4.3vw, 64px);
+  line-height: 1.1;
+  text-align: left;
+  overflow-wrap: break-word;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.title[aria-pressed="true"],
+.title:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .title:hover {
+    opacity: 1;
+  }
+}
+
+.sideDetail {
+  grid-area: 2 / 2;
+  position: sticky;
+  top: 40px;
+  /* A story taller than the window scrolls inside the column. */
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  /* Room for focus outlines, which overflow would clip. */
+  margin: 0 -8px;
+  padding: 0 8px 8px;
+}
+
+.inlineDetail {
+  display: none;
+}
+
+.record {
+  position: relative;
+  width: min(100%, 440px, 50vh);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.34);
+}
+
+.grooves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1px;
+}
+
+.record .cover {
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 70%;
+  height: 70%;
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.artist {
+  margin-top: 24px;
+  font-size: 18px;
+}
+
+.story {
+  max-width: 42ch;
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 20px;
+}
+
+.links a {
+  display: inline-block;
+  padding: 6px 0;
+}
+
+.empty {
+  grid-column: 1;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    padding: 20px 20px 64px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+  }
+
+  .header {
+    margin-bottom: 24px;
+  }
+
+  .labels {
+    flex-wrap: nowrap;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* Outside offsets would be clipped by the scrolling row. */
+  .page .label:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .songs {
+    overflow-anchor: none;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .sideDetail {
+    display: none;
+  }
+
+  .inlineDetail {
+    display: block;
+    padding: 20px 0 28px;
+  }
+
+  .record {
+    width: min(100%, 340px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .title {
+    transition: none;
+  }
+}
