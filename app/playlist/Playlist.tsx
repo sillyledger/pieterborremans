@@ -15,11 +15,21 @@ function firstArtist(artist: string): string {
   return artist.split(/\s*[,，、;；]\s*|\s+(?:&|\/|x|×|feat\.?|ft\.?|featuring)\s+/i)[0].trim();
 }
 
+// Album links with ?i=NUMBER open the album; link to the song itself instead.
+function appleSongUrl(url: string): string {
+  const id = url.match(/[?&]i=(\d+)/)?.[1];
+  const country = url.match(/^https?:\/\/[^/]*music\.apple\.com\/([a-z]{2})\//i)?.[1];
+  return id && country ? `https://music.apple.com/${country}/song/${id}` : url;
+}
+
 function songLinks(song: Song) {
   const query = encodeURIComponent(`${song.title} ${firstArtist(song.artist)}`.trim());
   return [
     { label: "网易云音乐", lang: "zh-CN", href: `https://music.163.com/#/search/m/?s=${query}` },
-    { label: "Apple Music", href: song.appleUrl ?? `https://music.apple.com/tw/search?term=${query}` },
+    {
+      label: "Apple Music",
+      href: song.appleUrl ? appleSongUrl(song.appleUrl) : `https://music.apple.com/tw/search?term=${query}`,
+    },
     { label: "Spotify", href: `https://open.spotify.com/search/${query}` },
   ];
 }
