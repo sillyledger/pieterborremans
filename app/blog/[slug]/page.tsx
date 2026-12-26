@@ -126,6 +126,8 @@ export default async function BlogPost({
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
 
+        <AuthorBioBox />
+
         <div className="mt-14">
           <CoachingCta />
         </div>
@@ -148,8 +150,6 @@ export default async function BlogPost({
             </p>
           </div>
         </div>
-
-        <AuthorBioBox />
 
         <div className="border-t border-hairline mt-11 pt-5">
           <Link
