@@ -122,7 +122,12 @@ export default async function BlogPost({
             [&_ul]:max-w-[620px] [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-[18px]
             [&_ol]:max-w-[620px] [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-[18px]
             [&_li]:mb-1.5
-            [&_img]:relative [&_img]:left-1/2 [&_img]:-translate-x-1/2 [&_img]:w-screen [&_img]:max-w-[840px] [&_img]:rounded-xl [&_img]:my-8"
+            [&_img]:relative [&_img]:left-1/2 [&_img]:-translate-x-1/2 [&_img]:w-screen [&_img]:max-w-[840px] [&_img]:rounded-xl [&_img]:my-8
+            [&_table]:w-full [&_table]:max-w-[620px] [&_table]:table-fixed [&_table]:border-collapse [&_table]:mt-7 [&_table]:mb-8 [&_table]:text-[16px] [&_table]:leading-[1.5]
+            [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:align-top [&_th]:font-semibold [&_th]:text-ink [&_th]:bg-ink/[0.06] [&_th]:border-b [&_th]:border-r [&_th]:border-ink/[0.12]
+            [&_td]:px-4 [&_td]:py-3 [&_td]:text-left [&_td]:align-top [&_td]:border-b [&_td]:border-r [&_td]:border-ink/[0.12]
+            [&_tr>*:last-child]:border-r-0 [&_tr:last-child_td]:border-b-0
+            [&_th_p]:mb-0 [&_td_p]:mb-0"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
 
