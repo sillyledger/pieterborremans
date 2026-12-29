@@ -133,8 +133,8 @@ export default function Playlist({ songs, fontClassName }: { songs: Song[]; font
           <header className={styles.header}>
             <h1 className={styles.heading}>Playlist</h1>
             <p className={styles.intro}>
-              My favorite songs, collected over time. Each one comes with a little history: how I found it, or why it
-              stuck with me.
+              My favorite songs, collected over time. Most of them come with a little history: how I found them, or why they
+              stuck with me. Others are here because they&apos;re good and timeless.
             </p>
             {labels.length > 0 && (
               <div className={styles.labels} role="group" aria-label="Filter songs by label">
