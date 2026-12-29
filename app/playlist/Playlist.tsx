@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Header from "@/components/Header";
 import type { Song } from "@/lib/playlist";
 import styles from "./playlist.module.css";
 
@@ -127,13 +127,15 @@ export default function Playlist({ songs, fontClassName }: { songs: Song[]; font
   return (
     <main className={`${fontClassName} ${styles.page}`} style={{ backgroundColor: color }}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.home}>
-          pieterborremans.com
-        </Link>
+        <Header variant="onColor" />
 
         <div className={styles.columns}>
           <header className={styles.header}>
             <h1 className={styles.heading}>Playlist</h1>
+            <p className={styles.intro}>
+              My favorite songs, collected over time. Each one comes with a little history: how I found it, or why it
+              stuck with me.
+            </p>
             {labels.length > 0 && (
               <div className={styles.labels} role="group" aria-label="Filter songs by label">
                 {[null, ...labels].map((label) => (
