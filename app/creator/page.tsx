@@ -25,21 +25,18 @@ const notoSerifTC = localFont({
 
 // --- Data: edit content here, not in the JSX. ---
 
-// Order matches the level scale and the show list.
+// Order matters: it drives the level scale and the split into groups below.
 type Show = {
   key: string;
   name: string;
   level: string;
-  meta: string;
   color: string;
   description: string;
-  spotify: string;
-  apple?: string;
-  youtube: string;
-  cta?: { label: string; href: string };
+  // JSON-LD only: the show's page, and its listings on other platforms.
+  schemaUrl: string;
+  sameAs?: string[];
   // Set when the show has its own site with a canonical PodcastSeries entity.
   schemaId?: string;
-  schemaUrl?: string;
   // Extra JSON-LD fields for this show's PodcastSeries entity (override the
   // defaults built from the visible copy).
   schemaExtra?: Record<string, unknown>;
@@ -50,48 +47,37 @@ const SHOWS: Show[] = [
     key: "story-valley",
     name: "Story Valley",
     level: "A1 to A2",
-    meta: "For parents and kids",
     color: "#E8967C",
     description:
       "Simple English stories to share with your child. I'm recording toward 365 of them, one for every night of the year.",
-    spotify: "",
-    youtube: "",
-    cta: { label: "Discover", href: "https://www.studybrew.co/stories/story-valley" },
+    schemaUrl: "https://www.studybrew.co/stories/story-valley",
   },
   {
     key: "study-brew",
     name: "Study Brew",
     level: "B1 to B2",
-    meta: "About 5 minutes",
     color: "#86A9DE",
-    description:
-      "Short everyday stories about daily life, travel, and work. Kept short on purpose, so you can listen closely the whole way through.",
-    spotify: "",
-    youtube: "",
-    cta: { label: "Visit", href: "https://www.studybrew.co/stories" },
+    description: "Short everyday stories about daily life, travel, and work.",
+    schemaUrl: "https://www.studybrew.co/stories",
   },
   {
     key: "story-brew",
     name: "Story Brew",
     level: "B1 to B2",
-    meta: "Bedtime",
     color: "#72C9A3",
     description: "Bedtime stories in slow, calm English to fall asleep to.",
-    spotify: "",
-    youtube: "",
-    cta: { label: "Listen", href: "https://www.studybrew.co/stories/bedtime" },
+    schemaUrl: "https://www.studybrew.co/stories/bedtime",
   },
   {
     key: "echo-room",
     name: "Echo Room",
     level: "B2",
-    meta: "Natural pace",
     color: "#C23B3B",
-    description:
-      "Ordinary life in clear B2 English, spoken at a natural pace. The step up once the slower stories feel easy.",
-    spotify: "https://open.spotify.com/show/1aWWAKlxNDWMHXFPhwLjNO",
-    apple: "https://podcasts.apple.com/podcast/echo-room-b2-english-at-a-natural-pace/id6818167921",
-    youtube: "",
+    description: "Ordinary life in clear B2 English, spoken at a natural pace.",
+    sameAs: [
+      "https://open.spotify.com/show/1aWWAKlxNDWMHXFPhwLjNO",
+      "https://podcasts.apple.com/podcast/echo-room-b2-english-at-a-natural-pace/id6818167921",
+    ],
     // Echo Room has its own site; reference its canonical PodcastSeries entity.
     schemaId: "https://www.echoroom.xyz/#podcast",
     schemaUrl: "https://www.echoroom.xyz",
@@ -104,6 +90,9 @@ const SHOWS: Show[] = [
     },
   },
 ];
+
+// Story Valley has its own group; the other three are Study Brew English.
+const [STORY_VALLEY, ...STUDY_BREW_ENGLISH] = SHOWS;
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
@@ -152,12 +141,10 @@ const schema = {
       "@id": show.schemaId ?? `https://pieterborremans.com/creator#${show.key}`,
       "name": show.name,
       "description": show.description,
-      "url": show.schemaUrl ?? show.cta?.href,
+      "url": show.schemaUrl,
       "inLanguage": "en",
       "author": { "@id": PERSON_ID },
-      ...(show.spotify || show.apple
-        ? { "sameAs": [show.spotify, show.apple].filter(Boolean) }
-        : {}),
+      ...(show.sameAs && { "sameAs": show.sameAs }),
       ...show.schemaExtra,
     })),
   ],
@@ -167,10 +154,12 @@ const schema = {
 
 const body = "text-[18px] leading-[1.75] text-ink/85";
 const h2 = "font-heading font-semibold text-[24px] leading-[1.3] mb-3.5";
+const h3 = "font-heading font-semibold text-[19px]";
+const showText = "text-[16px] leading-[1.7] text-ink/80";
 const goldLink =
   "text-gold underline decoration-dotted decoration-gold/50 underline-offset-4 hover:decoration-gold transition-colors";
 const pill =
-  "font-mono text-xs uppercase tracking-[0.04em] border border-white/15 rounded-md px-3.5 py-2 text-ink/70 hover:text-ink hover:border-white/30 transition-colors";
+  "inline-flex items-center min-h-[44px] sm:min-h-0 font-mono text-xs uppercase tracking-[0.04em] border border-white/15 rounded-md px-3.5 py-2 text-ink/70 hover:text-ink hover:border-white/30 transition-colors";
 
 // --- Page ---
 
@@ -228,7 +217,12 @@ export default function Creator() {
             {SHOWS.map((show) => (
               <div key={show.key} className="grid grid-cols-6 gap-1 mt-2.5">
                 <div
-                  className="rounded-md h-[30px] px-2.5 flex items-center text-[12.5px] font-medium text-[#161618] whitespace-nowrap overflow-hidden"
+                  // A single-level bar is too narrow for one line on phones, so its label wraps.
+                  className={`rounded-md h-[30px] flex items-center font-medium text-[#161618] overflow-hidden ${
+                    show.level.includes(" to ")
+                      ? "px-2.5 text-[12.5px] whitespace-nowrap"
+                      : "px-2 text-[11px] leading-[1.15] sm:px-2.5 sm:text-[12.5px] sm:whitespace-nowrap"
+                  }`}
                   style={{ backgroundColor: show.color, gridColumn: levelColumns(show.level) }}
                 >
                   {show.name}
@@ -237,53 +231,59 @@ export default function Creator() {
             ))}
           </div>
 
-          <div className="mt-9 border-t border-white/10">
-            {SHOWS.map((show) => (
-              <article
-                key={show.key}
-                className="grid sm:grid-cols-[150px_1fr] gap-x-7 gap-y-2 py-[26px] border-b border-white/10"
-              >
-                <div>
-                  <h3 className="flex items-center gap-2 font-heading font-semibold text-[19px]">
+          <div className="mt-11">
+            <h3 className={h3}>Study Brew English</h3>
+            <p className={`${showText} mt-2`}>
+              Three of the shows now live together on one YouTube channel. They&apos;re on Spotify
+              and Apple Podcasts too.
+            </p>
+            <dl className="mt-5 space-y-3.5 sm:space-y-2">
+              {STUDY_BREW_ENGLISH.map((show) => (
+                <div key={show.key} className="grid sm:grid-cols-[150px_1fr] gap-x-7">
+                  <dt className="flex items-center gap-2 self-start text-[16px] leading-[1.7] font-medium">
                     <span
                       className="w-[9px] h-[9px] rounded-full shrink-0"
                       style={{ backgroundColor: show.color }}
                     />
                     {show.name}
-                  </h3>
-                  <div className="font-mono text-[12px] text-ink/45 leading-relaxed mt-1.5">
-                    {show.level}
-                    <br />
-                    {show.meta}
-                  </div>
+                  </dt>
+                  <dd className={showText}>{show.description}</dd>
                 </div>
-                <div>
-                  <p className="text-[16px] leading-[1.7] text-ink/80 mb-3.5">{show.description}</p>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {show.spotify && (
-                      <a href={show.spotify} target="_blank" rel="noopener noreferrer" className={pill}>
-                        Spotify
-                      </a>
-                    )}
-                    {show.apple && (
-                      <a href={show.apple} target="_blank" rel="noopener noreferrer" className={pill}>
-                        Apple
-                      </a>
-                    )}
-                    {show.youtube && (
-                      <a href={show.youtube} target="_blank" rel="noopener noreferrer" className={pill}>
-                        YouTube
-                      </a>
-                    )}
-                    {show.cta && (
-                      <a href={show.cta.href} target="_blank" rel="noopener noreferrer" className={pill}>
-                        {show.cta.label}
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
+              ))}
+            </dl>
+            <div className="flex flex-wrap items-center gap-2 mt-5">
+              <a
+                href="https://www.youtube.com/@studybrewenglish"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pill}
+              >
+                Listen on YouTube
+              </a>
+              <a
+                href="https://studybrew.co/stories"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pill}
+              >
+                Read along
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-12">
+            <h3 className={h3}>{STORY_VALLEY.name}</h3>
+            <p className={`${showText} mt-2`}>{STORY_VALLEY.description}</p>
+            <div className="flex flex-wrap items-center gap-2 mt-5">
+              <a
+                href="https://studybrew.co/stories/story-valley"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pill}
+              >
+                Stories for kids
+              </a>
+            </div>
           </div>
         </section>
 
@@ -301,7 +301,7 @@ export default function Creator() {
           <div>
             <h2 className={h2}>Only my voice</h2>
             <p className={body}>
-              Every episode on all four channels is read by me. No AI voice, no hired narrator.
+              Every episode of all four shows is read by me. No AI voice, no hired narrator.
               You&apos;ll hear a non-native accent, and that&apos;s deliberate: it&apos;s closer to
               the English you&apos;ll meet in real life than a studio voice will ever be.
             </p>
@@ -354,9 +354,9 @@ export default function Creator() {
           <p className={body}>
             Listening is half of learning a language. The other half is keeping hold of what you
             heard. That&apos;s why I&apos;m building Study Brew into a note-taking app for language
-            learners, a place for the words and sentences you want to remember. It&apos;s still in
-            development, and you can follow it on{" "}
-            <Link href="https://www.studybrew.co" className={goldLink}>
+            learners, a place for the words and sentences you want to remember. It&apos;s in beta,
+            and you can start for free on{" "}
+            <Link href="https://studybrew.co" className={goldLink}>
               studybrew.co
             </Link>
             .
