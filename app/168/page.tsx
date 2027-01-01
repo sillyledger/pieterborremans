@@ -40,7 +40,7 @@ const webPageSchema = {
 
 const LIFETIME_TARGET = 168_000_000;
 const RUNWAY_TARGET = 5000;
-const LAST_UPDATED = "Nov 30, 2026";
+const LAST_UPDATED = "Jan 2, 2027";
 const CHALLENGE_START = new Date(2026, 7, 10); // Aug 10, 2026
 
 interface Milestone {
@@ -80,8 +80,9 @@ const income: LineItem[] = [
 ];
 
 const expenses: LineItem[] = [
-  { label: "Claude Subscription", amount: 140 },
-  { label: "Vercel Pro", amount: 20 },
+  { label: "Claude Pro", amount: 160 },
+  { label: "Vercel Pro", amount: 40 },
+  { label: "Supabase Pro", amount: 25 },
   { label: "Domain names", amount: 188.21 },
   { label: "Spacemail", amount: 47.04 },
   { label: "Acquisitions", amount: 0 },
